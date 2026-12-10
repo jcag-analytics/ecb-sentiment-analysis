@@ -26,6 +26,7 @@ def load_rate_changes():
     if not os.path.exists(RAW):
         r = requests.get(URL, timeout=30, headers={"User-Agent": "ecb-sentiment-research/1.0"})
         r.raise_for_status()
+        os.makedirs(os.path.dirname(RAW), exist_ok=True)
         with open(RAW, "w", encoding="utf-8") as f:
             f.write(r.text)
     t = pd.read_html(io.StringIO(open(RAW, encoding="utf-8").read()))[0]
