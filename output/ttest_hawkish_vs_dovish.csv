@@ -1,0 +1,3 @@
+variable,welch_t,welch_p,mannwhitney_u,mannwhitney_p,n_hawkish,n_dovish
+eur_ret_j1,-1.400081,0.172459,135.000000,0.280707,18,19
+eur_ret_j5,-1.580466,0.123123,133.000000,0.254492,18,19

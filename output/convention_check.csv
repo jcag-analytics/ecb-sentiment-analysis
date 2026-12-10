@@ -1,0 +1,8 @@
+test,stat,p_value,n
+pearson_sentiment_vs_dfr_change,-0.284716,0.035132,55
+spearman_sentiment_vs_dfr_change,-0.196329,0.150833,55
+welch_t_hike_vs_cut,-1.486590,0.154970,20
+mean_sentiment_cut,-0.289289,,8
+mean_sentiment_hike,-0.387564,,12
+mean_sentiment_hold,-0.301208,,35
+convention_sign_retained,-1.000000,,55

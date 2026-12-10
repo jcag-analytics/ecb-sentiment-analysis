@@ -1,0 +1,3 @@
+column_name,atom_id,source_url,verbatim,fetch_date
+Date,E057.1,https://finance.yahoo.com/quote/EURUSD=X,"yfinance EURUSD=X, jours cotés",2026-12-10
+eurusd,E057.1,https://finance.yahoo.com/quote/EURUSD=X,"colonne Close de yf.download, auto_adjust=False",2026-12-10

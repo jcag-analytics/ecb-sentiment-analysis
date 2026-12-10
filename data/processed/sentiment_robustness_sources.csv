@@ -1,0 +1,4 @@
+column_name,atom_id,source_url,verbatim,fetch_date
+sentiment_lm_lemma,E049.2,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L341,(b) lemmatiser aussi le dictionnaire avant comparaison,2026-12-10
+n_pos_lemma,E049.2,https://sraf.nd.edu/loughranmcdonald-master-dictionary/,lemmes spaCy en_core_web_sm des mots Positive,2026-12-10
+n_neg_lemma,E049.2,https://sraf.nd.edu/loughranmcdonald-master-dictionary/,lemmes spaCy en_core_web_sm des mots Negative,2026-12-10

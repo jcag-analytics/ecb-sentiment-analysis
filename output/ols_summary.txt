@@ -1,0 +1,29 @@
+=== oat_bp_j1 : données indisponibles (n=0) ===
+
+=== eur_ret_j1 ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             eur_ret_j1   R-squared:                       0.047
+Model:                            OLS   Adj. R-squared:                  0.010
+Method:                 Least Squares   F-statistic:                     1.342
+Date:                Thu, 10 Dec 2026   Prob (F-statistic):              0.270
+Time:                        17:11:45   Log-Likelihood:                 208.59
+No. Observations:                  55   AIC:                            -411.2
+Df Residuals:                      52   BIC:                            -405.2
+Df Model:                           2                                         
+Covariance Type:                  HC3                                         
+==================================================================================
+                     coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------
+const              0.0030      0.003      1.186      0.236      -0.002       0.008
+sentiment_lm       0.0064      0.004      1.546      0.122      -0.002       0.015
+uncertainty_lm    -0.0578      0.144     -0.400      0.689      -0.341       0.225
+==============================================================================
+Omnibus:                        1.821   Durbin-Watson:                   1.939
+Prob(Omnibus):                  0.402   Jarque-Bera (JB):                1.543
+Skew:                           0.259   Prob(JB):                        0.462
+Kurtosis:                       2.364   Cond. No.                         204.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

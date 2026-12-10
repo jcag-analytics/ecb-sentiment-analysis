@@ -1,0 +1,4 @@
+dependent,regressor,coef,se_hc3,p_value,r2,n
+eur_ret_j1,const,0.00304120,0.00256364,0.23551091,0.04673898,55
+eur_ret_j1,sentiment_lm,0.00640648,0.00414418,0.12212904,0.04673898,55
+eur_ret_j1,uncertainty_lm,-0.05784568,0.14446150,0.68884516,0.04673898,55

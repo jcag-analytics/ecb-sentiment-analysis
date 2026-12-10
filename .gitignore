@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+.env
+# Ajouts : fichiers bruts volumineux ou non redistribuables, régénérés par run.py
+data/raw_html/
+data/lexicons/*.csv
+data/market/raw/
+ref/
+execution_log.jsonl
+log/
+BLOCKING_REPORT.md
+scripts/
+audit/

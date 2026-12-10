@@ -1,0 +1,8 @@
+column_name,atom_id,source_url,verbatim,fetch_date
+date,E037.1,https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/html/index.en.html,date de réunion tirée de l'URL ecb.isYYMMDD (voir data/ecb_statements/_sources.csv),2026-12-10
+n_words,E049.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L339,"Suppression de la ponctuation, sauf les apostrophes internes qu'on éclate en deux tokens",2026-12-10
+n_pos,E042.1,https://sraf.nd.edu/loughranmcdonald-master-dictionary/,Positive > 0 dans Loughran-McDonald_MasterDictionary_1993-2025.csv,2026-12-10
+n_neg,E042.1,https://sraf.nd.edu/loughranmcdonald-master-dictionary/,Negative > 0 dans Loughran-McDonald_MasterDictionary_1993-2025.csv,2026-12-10
+n_unc,E042.1,https://sraf.nd.edu/loughranmcdonald-master-dictionary/,Uncertainty > 0 dans Loughran-McDonald_MasterDictionary_1993-2025.csv,2026-12-10
+sentiment_lm,E050.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L349,"(n_pos - n_neg) / (n_pos + n_neg) ∈ [-1, +1]",2026-12-10
+uncertainty_lm,E052.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L354,uncertainty_score = n_uncertainty / n_words,2026-12-10

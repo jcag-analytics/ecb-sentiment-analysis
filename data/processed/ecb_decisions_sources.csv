@@ -1,0 +1,5 @@
+column_name,atom_id,source_url,verbatim,fetch_date
+decision,E051.2,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html,variation du taux de la facilité de dépôt prenant effet dans les 21 jours,2026-12-10
+dfr_change_bp,E051.2,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html,Deposit facility (points de base),2026-12-10
+dfr_after,E051.2,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html,Deposit facility,2026-12-10
+effective_date,E051.2,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html,Date (with effect from),2026-12-10
