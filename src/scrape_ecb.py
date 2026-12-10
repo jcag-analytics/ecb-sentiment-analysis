@@ -116,7 +116,7 @@ def main():
         with open(out, "w", encoding="utf-8") as f:
             f.write(text)
         rows.append(dict(
-            date=iso, file=out, source_url=url, fetch_status=status,
+            atom_id=f"E003.{len(rows) + 1}", date=iso, file=out, source_url=url, fetch_status=status,
             fetch_date=fetch_date,
             n_lines=text.count("\n"), n_chars=len(text),
             first_line=text.split("\n", 1)[0][:120],

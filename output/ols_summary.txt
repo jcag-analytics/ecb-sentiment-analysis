@@ -7,7 +7,7 @@ Dep. Variable:             eur_ret_j1   R-squared:                       0.047
 Model:                            OLS   Adj. R-squared:                  0.010
 Method:                 Least Squares   F-statistic:                     1.342
 Date:                Thu, 10 Dec 2026   Prob (F-statistic):              0.270
-Time:                        17:11:45   Log-Likelihood:                 208.59
+Time:                        17:18:34   Log-Likelihood:                 208.59
 No. Observations:                  55   AIC:                            -411.2
 Df Residuals:                      52   BIC:                            -405.2
 Df Model:                           2                                         

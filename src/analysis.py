@@ -207,6 +207,18 @@ def figures(m, q, sign):
     plt.close(fig)
 
 
+def flatten_png(folder=FIG):
+    """Convertit les PNG en RGB opaque (certains lecteurs .docx rognent les PNG à canal alpha)."""
+    from PIL import Image
+    for f in sorted(os.listdir(folder)):
+        if f.endswith(".png"):
+            im = Image.open(os.path.join(folder, f))
+            if im.mode == "RGBA":
+                bg = Image.new("RGB", im.size, "white")
+                bg.paste(im, mask=im.split()[3])
+                bg.save(os.path.join(folder, f), dpi=(300, 300))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     m = load()
@@ -216,6 +228,7 @@ def main():
     ols(m)
     by_year(m)
     figures(m, q, sign)
+    flatten_png()
     print(pd.read_csv(f"{OUT}/correlations.csv").to_string())
     print("convention sign:", sign)
 
