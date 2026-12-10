@@ -1,0 +1,935 @@
+{
+ "blocks": [
+  [
+   "title",
+   "Mesurer la tonalité monétaire de la BCE par NLP : construction d'un indicateur et test de pouvoir explicatif sur les marchés"
+  ],
+  [
+   "meta",
+   "Mémo analytique — version de travail du 10 décembre 2026 — volet OAT 10 ans en attente de données"
+  ],
+  [
+   "h1",
+   "1. Résumé exécutif et problématique"
+  ],
+  [
+   "h2",
+   "Résumé exécutif"
+  ],
+  [
+   "p",
+   [
+    "Question : la tonalité des communiqués de politique monétaire de la BCE, mesurée par dictionnaire, explique-t-elle les mouvements de l'EUR/USD et de l'OAT 10 ans après chaque réunion ? Méthode : 55 communiqués de janvier 2020 à octobre 2026",
+    {
+     "fn": "E003.56"
+    },
+    ", score Loughran-McDonald (n_pos − n_neg)/(n_pos + n_neg)",
+    {
+     "fn": "E050.1"
+    },
+    ", variations de marché à J+1 et J+5. Résultats : le score est négatif en moyenne (",
+    "-0,318",
+    ")",
+    {
+     "fn": "E074.1"
+    },
+    " et contredit la convention « score élevé = hawkish » : il baisse quand la BCE relève ses taux (corrélation avec la variation du taux de dépôt ",
+    "-0,285",
+    ", p = ",
+    "0,035",
+    ")",
+    {
+     "fn": "E051.1"
+    },
+    ". Sa corrélation avec l'EUR/USD est positive mais non significative à 5 % (r = ",
+    "0,210",
+    " à J+1, p = ",
+    "0,125",
+    " ; r = ",
+    "0,259",
+    " à J+5, p = ",
+    "0,056",
+    " ; n = 55)",
+    {
+     "fn": "E066.1"
+    },
+    {
+     "fn": "E066.2"
+    },
+    ". Le volet OAT n'est pas estimé : la série quotidienne de la Banque de France n'a pas pu être collectée",
+    {
+     "fn": "E058.1"
+    },
+    ". Portée : l'indicateur lexical capte le ton conjoncturel du communiqué plus que l'orientation de la politique monétaire."
+   ]
+  ],
+  [
+   "h2",
+   "Problématique"
+  ],
+  [
+   "p",
+   [
+    "Les communiqués de la BCE sont lus par les marchés autant pour leurs décisions que pour leur ton. Un indicateur quantitatif de ce ton permet de comparer les réunions entre elles sans dépendre d'une lecture subjective. Un indicateur lexical compte des mots : il est transparent et reproductible, mais il ignore l'ordre des mots, la négation et le sens propre au vocabulaire monétaire. Ce mémo teste ce que vaut un tel indicateur sur la période Lagarde, qui couvre le choc Covid, le cycle de hausses de 2022-2023, les baisses de 2024-2025 et les hausses de 2026",
+    {
+     "fn": "E051.2"
+    },
+    "."
+   ]
+  ],
+  [
+   "pagebreak",
+   null
+  ],
+  [
+   "h1",
+   "2. Données et méthodologie"
+  ],
+  [
+   "p",
+   [
+    "Corpus. 55 monetary policy statements en anglais, du 23 janvier 2020 au 29 octobre 2026, soit 8 par an et 7 en 2026",
+    {
+     "fn": "E017.1"
+    },
+    ", collectés sur le site de la BCE le 10 décembre 2026 avec un délai de 2 secondes entre requêtes",
+    {
+     "fn": "E040.1"
+    },
+    ". La partie questions-réponses est exclue",
+    {
+     "fn": "E019.1"
+    },
+    ". La réunion de décembre 2026 n'avait pas eu lieu à la date de collecte",
+    {
+     "fn": "E015.1"
+    },
+    ". Un fichier texte par réunion, un paragraphe par ligne ; URL, statut HTTP et empreinte SHA256 de chaque page sont consignés dans data/ecb_statements/_sources.csv."
+   ]
+  ],
+  [
+   "p",
+   [
+    "Lexique. Dictionnaire Loughran-McDonald, version 1993-2025 mise à jour en mars 2026",
+    {
+     "fn": "E043.2"
+    },
+    " : 347 mots positifs, 2 345 négatifs et 297 d'incertitude",
+    {
+     "fn": "E046.1"
+    },
+    ". Ce dictionnaire est préféré à un lexique général parce qu'il a été construit sur des documents financiers, où des mots comme « cost » ou « liability » sont neutres ; il a toutefois été construit sur des rapports annuels d'entreprises américaines",
+    {
+     "fn": "E074.6"
+    },
+    "."
+   ]
+  ],
+  [
+   "p",
+   [
+    "Score. Score = (n_pos − n_neg)/(n_pos + n_neg), compris entre −1 et +1",
+    {
+     "fn": "E050.1"
+    },
+    ", après passage en minuscules et suppression de la ponctuation, sans lemmatisation ; un score d'incertitude n_unc/n_mots complète la mesure",
+    {
+     "fn": "E052.1"
+    },
+    ". Deux exécutions successives produisent un fichier identique au bit près",
+    {
+     "fn": "E011.1"
+    },
+    ". Variante de robustesse : texte et dictionnaire lemmatisés avec spaCy",
+    {
+     "fn": "E049.2"
+    },
+    ". FinBERT n'est pas utilisé, faute de GPU",
+    {
+     "fn": "E047.1"
+    },
+    "."
+   ]
+  ],
+  [
+   "p",
+   [
+    "Convention de signe. Le guide pose « score élevé = hawkish » et demande de la vérifier contre les décisions connues. Les décisions de chaque réunion viennent du tableau officiel des taux directeurs de la BCE : 12 hausses, 8 baisses, 35 statu quo",
+    {
+     "fn": "E051.2"
+    },
+    ". La convention est infirmée (section 4) ; elle est donc inversée pour définir les terciles : le tercile « hawkish » regroupe les scores les plus bas",
+    {
+     "fn": "META.H5.1"
+    },
+    "."
+   ]
+  ],
+  [
+   "p",
+   [
+    "Marchés. EUR/USD : clôture quotidienne Yahoo Finance (EURUSD=X), 1 829 observations depuis le 2 décembre 2019",
+    {
+     "fn": "E057.1"
+    },
+    " ; variation logarithmique entre la clôture du jour du communiqué et celle du 1er ou du 5e jour coté suivant",
+    {
+     "fn": "E062.1"
+    },
+    {
+     "fn": "E063.1"
+    },
+    ". OAT 10 ans : la série prévue est le TEC 10 quotidien de la Banque de France, dont les observations ne sont accessibles qu'avec une clé API Webstat",
+    {
+     "fn": "E058.1"
+    },
+    " ; les replis prévus (ETF MLFR.PA, Bund) sont indisponibles ou hors périmètre",
+    {
+     "fn": "E060.1"
+    },
+    ". Les colonnes OAT du jeu fusionné restent vides."
+   ]
+  ],
+  [
+   "pagebreak",
+   null
+  ],
+  [
+   "h1",
+   "3. Résultats descriptifs"
+  ],
+  [
+   "img",
+   "figures/fig01_sentiment_timeseries.png",
+   "Figure 1 — Score LM par communiqué, avec cinq décisions repères."
+  ],
+  [
+   "p",
+   [
+    "Le score le plus bas est celui du 12 mars 2020, au début du choc Covid",
+    {
+     "fn": "E056.1"
+    },
+    ". Mais les réunions de resserrement ne tirent pas le score vers le haut : l'année 2022, qui compte 4 hausses, a la moyenne la plus basse de la période (",
+    "-0,469",
+    ")",
+    {
+     "fn": "E074.3"
+    },
+    ". Le score maximal tombe le 10 septembre 2020, hors de la période de hausses où le guide l'attendait",
+    {
+     "fn": "E055.1"
+    },
+    ". Les mots qui pèsent le plus expliquent ce décalage : « tightening » (51 occurrences) et « easing » (42) sont tous deux classés négatifs par LM, à côté de « decline », « weaker » ou « weak »",
+    {
+     "fn": "E074.2"
+    },
+    "."
+   ]
+  ],
+  [
+   "img",
+   "figures/fig02_sentiment_histogram.png",
+   "Figure 2 — Distribution du score et quantiles 1/3 et 2/3."
+  ],
+  [
+   "p",
+   [
+    "La distribution n'est pas centrée sur zéro comme le guide l'anticipait : moyenne ",
+    "-0,318",
+    ", médiane ",
+    "-0,311",
+    ", écart-type ",
+    "0,182",
+    {
+     "fn": "E074.1"
+    },
+    ". La dispersion est dans la fourchette attendue (0,15-0,35)",
+    {
+     "fn": "E054.1"
+    },
+    ". Le score lemmatisé a une moyenne plus proche de zéro (",
+    "-0,115",
+    ") et reste corrélé à ",
+    "0,861",
+    " avec le score brut",
+    {
+     "fn": "E074.7"
+    },
+    "."
+   ]
+  ],
+  [
+   "table_year",
+   null
+  ],
+  [
+   "pagebreak",
+   null
+  ],
+  [
+   "h1",
+   "4. Résultats économétriques"
+  ],
+  [
+   "p",
+   [
+    "Convention de signe. Le score moyen vaut ",
+    "-0,388",
+    " lors des 12 hausses et ",
+    "-0,289",
+    " lors des 8 baisses ; l'écart n'est pas significatif (Welch p = ",
+    "0,155",
+    ")",
+    {
+     "fn": "E074.5"
+    },
+    ". La corrélation de Pearson avec la variation du taux de dépôt est de ",
+    "-0,285",
+    " (p = ",
+    "0,035",
+    "), celle de Spearman de ",
+    "-0,196",
+    " (p = ",
+    "0,151",
+    ")",
+    {
+     "fn": "E051.1"
+    },
+    ". Le signe contredit la convention du guide, sans que l'inversion soit elle-même solidement établie."
+   ]
+  ],
+  [
+   "table_corr",
+   null
+  ],
+  [
+   "p",
+   [
+    "Lecture. Le coefficient positif signifie qu'un communiqué au vocabulaire plus positif s'accompagne d'un euro plus fort. Sous la convention inversée, un ton « hawkish » irait donc avec un euro plus faible, à l'opposé du signe attendu",
+    {
+     "fn": "E067.1"
+    },
+    ". Aucun coefficient n'est significatif à 5 % ; celui à J+5 l'est à 10 %",
+    {
+     "fn": "E012.1"
+    },
+    ". Les mouvements à expliquer sont larges : variation absolue médiane de ",
+    "35",
+    " pb à J+1",
+    {
+     "fn": "E074.8"
+    },
+    "."
+   ]
+  ],
+  [
+   "table_terc",
+   null
+  ],
+  [
+   "p",
+   [
+    "L'écart entre terciles hawkish et dovish n'est pas significatif (Welch p = ",
+    "0,172",
+    ", Mann-Whitney p = ",
+    "0,281",
+    ")",
+    {
+     "fn": "E068.1"
+    },
+    ". En régression avec erreurs HC3, le coefficient du score sur la variation à J+1 vaut ",
+    "0,0064",
+    " (p = ",
+    "0,122",
+    ", R² = ",
+    "0,047",
+    ", n = 55)",
+    {
+     "fn": "E069.1"
+    },
+    ". Les régressions sur l'OAT ne sont pas estimées faute de données",
+    {
+     "fn": "E066.3"
+    },
+    "."
+   ]
+  ],
+  [
+   "img_small",
+   "figures/fig04_terciles_barplot.png",
+   "Figure 4 — Variation moyenne de l'EUR/USD à J+1 par tercile (IC 95 %). La figure 3 (OAT) n'est pas produite ; le nuage EUR/USD est dans figures/fig03b_scatter_sentiment_eurusd.png."
+  ],
+  [
+   "pagebreak",
+   null
+  ],
+  [
+   "h1",
+   "5. Limites, extensions, implications"
+  ],
+  [
+   "h2",
+   "Limites méthodologiques"
+  ],
+  [
+   "p",
+   [
+    "Le guide impose de reconnaître cinq limites",
+    {
+     "fn": "E087.1"
+    },
+    " ; une sixième tient aux données manquantes."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Sac de mots : le score ignore l'ordre et la négation ; « growth is not strong » compte « strong » comme positif."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Non-spécificité de LM : construit sur des 10-K, il classe négatifs « tightening » et « easing », deux termes centraux du vocabulaire monétaire",
+    {
+     "fn": "E074.6"
+    },
+    {
+     "fn": "E074.10"
+    },
+    ". C'est l'explication la plus directe de l'échec de la convention de signe."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Taille d'échantillon : 55 observations donnent des intervalles de confiance larges (figure 4) ; un effet faible peut rester invisible."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Simultanéité : d'autres nouvelles (données américaines, décisions de la Fed) tombent dans les fenêtres J+1 et J+5."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Endogénéité : le ton de la BCE réagit aux marchés récents ; aucune corrélation de ce mémo ne se lit comme un effet causal."
+   ]
+  ],
+  [
+   "bullet",
+   [
+    "Données manquantes : le volet OAT 10 ans, prévu par le cahier des charges, n'est pas couvert",
+    {
+     "fn": "E058.1"
+    },
+    "."
+   ]
+  ],
+  [
+   "h2",
+   "Extensions"
+  ],
+  [
+   "p",
+   [
+    "Annoter quelques centaines de phrases BCE en hawkish/dovish/neutre et affiner un modèle BERT ; séparer le ton par thème (inflation, croissance, risques) ; étendre le pipeline à la Fed et à la Banque d'Angleterre ; mesurer des réactions intrajournalières autour de la publication ; comparer avec un LLM utilisé comme annotateur",
+    {
+     "fn": "E088.1"
+    },
+    ". La première extension répond directement à la limite de non-spécificité."
+   ]
+  ],
+  [
+   "h2",
+   "Implications pour un économiste de marché"
+  ],
+  [
+   "p",
+   [
+    "Un dictionnaire financier générique ne mesure pas l'orientation monétaire de la BCE : il mesure le ton conjoncturel du texte, sombre quand l'inflation et les risques dominent, ce qui coïncide avec les phases de resserrement. Utilisé tel quel dans un tableau de bord, il donnerait un signal de sens contraire à l'intuition. Il reste utile pour objectiver le ton conjoncturel d'un communiqué à l'autre et pour repérer des écarts entre ce ton et les anticipations de marché, à condition d'être relu à côté des décisions."
+   ]
+  ],
+  [
+   "h2",
+   "Reproductibilité"
+  ],
+  [
+   "p",
+   [
+    "Code, données et sorties au commit ",
+    "c09b74d",
+    " du dépôt ecb-sentiment-analysis",
+    {
+     "fn": "E074.9b"
+    },
+    ", licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente)."
+   ]
+  ]
+ ],
+ "year_table": [
+  {
+   "year": 2020,
+   "n": 8,
+   "sentiment_mean": -0.313759,
+   "hikes": 0,
+   "cuts": 0,
+   "holds": 8,
+   "dfr_change_bp": 0
+  },
+  {
+   "year": 2021,
+   "n": 8,
+   "sentiment_mean": -0.189098,
+   "hikes": 0,
+   "cuts": 0,
+   "holds": 8,
+   "dfr_change_bp": 0
+  },
+  {
+   "year": 2022,
+   "n": 8,
+   "sentiment_mean": -0.469477,
+   "hikes": 4,
+   "cuts": 0,
+   "holds": 4,
+   "dfr_change_bp": 250
+  },
+  {
+   "year": 2023,
+   "n": 8,
+   "sentiment_mean": -0.306064,
+   "hikes": 6,
+   "cuts": 0,
+   "holds": 2,
+   "dfr_change_bp": 200
+  },
+  {
+   "year": 2024,
+   "n": 8,
+   "sentiment_mean": -0.349543,
+   "hikes": 0,
+   "cuts": 4,
+   "holds": 4,
+   "dfr_change_bp": -100
+  },
+  {
+   "year": 2025,
+   "n": 8,
+   "sentiment_mean": -0.202067,
+   "hikes": 0,
+   "cuts": 4,
+   "holds": 4,
+   "dfr_change_bp": -100
+  },
+  {
+   "year": 2026,
+   "n": 7,
+   "sentiment_mean": -0.409615,
+   "hikes": 2,
+   "cuts": 0,
+   "holds": 5,
+   "dfr_change_bp": 50
+  }
+ ],
+ "corr_table": [
+  {
+   "variable": "eur_ret_j1",
+   "n": 55,
+   "pearson_r": 0.20953,
+   "pearson_p": 0.124704,
+   "spearman_rho": 0.162316,
+   "spearman_p": 0.236417,
+   "status": "ok"
+  },
+  {
+   "variable": "eur_ret_j5",
+   "n": 55,
+   "pearson_r": 0.258967,
+   "pearson_p": 0.056243,
+   "spearman_rho": 0.155497,
+   "spearman_p": 0.256952,
+   "status": "ok"
+  },
+  {
+   "variable": "oat_bp_j1",
+   "n": 0,
+   "pearson_r": null,
+   "pearson_p": null,
+   "spearman_rho": null,
+   "spearman_p": null,
+   "status": "données indisponibles"
+  },
+  {
+   "variable": "oat_bp_j5",
+   "n": 0,
+   "pearson_r": null,
+   "pearson_p": null,
+   "spearman_rho": null,
+   "spearman_p": null,
+   "status": "données indisponibles"
+  }
+ ],
+ "terc_table": [
+  {
+   "variable": "eur_ret_j1",
+   "tercile": "dovish",
+   "mean": 0.00119605,
+   "std": 0.00395295,
+   "count": 19,
+   "ci95_low": -0.00070921,
+   "ci95_high": 0.00310132
+  },
+  {
+   "variable": "eur_ret_j1",
+   "tercile": "neutral",
+   "mean": 0.00039178,
+   "std": 0.00632124,
+   "count": 18,
+   "ci95_low": -0.00275171,
+   "ci95_high": 0.00353526
+  },
+  {
+   "variable": "eur_ret_j1",
+   "tercile": "hawkish",
+   "mean": -0.00126953,
+   "std": 0.00640457,
+   "count": 18,
+   "ci95_low": -0.00445445,
+   "ci95_high": 0.00191539
+  },
+  {
+   "variable": "eur_ret_j5",
+   "tercile": "dovish",
+   "mean": 0.0003413,
+   "std": 0.01181002,
+   "count": 19,
+   "ci95_low": -0.00535095,
+   "ci95_high": 0.00603355
+  },
+  {
+   "variable": "eur_ret_j5",
+   "tercile": "neutral",
+   "mean": -6.156e-05,
+   "std": 0.00959686,
+   "count": 18,
+   "ci95_low": -0.00483396,
+   "ci95_high": 0.00471085
+  },
+  {
+   "variable": "eur_ret_j5",
+   "tercile": "hawkish",
+   "mean": -0.00600775,
+   "std": 0.01258358,
+   "count": 18,
+   "ci95_low": -0.01226542,
+   "ci95_high": 0.00024992
+  }
+ ],
+ "footnote_atoms": {
+  "E003.56": {
+   "src": "data/ecb_statements/_sources.csv",
+   "url": "",
+   "verbatim": "ls data/ecb_statements/*.txt | wc -l = 55",
+   "state": "VERIFIED",
+   "claim": "55 fichiers .txt dans data/ecb_statements/ (critère ∈ [45,55])"
+  },
+  "E050.1": {
+   "src": "data/processed/sentiment_timeseries.csv",
+   "url": "",
+   "verbatim": "sentiment = (n_pos - n_neg) / denom if denom else 0.0",
+   "state": "VERIFIED",
+   "claim": "sentiment_lm ∈ [-1, +1] pour 55/55 lignes (min -0.6667, max 0.2857)"
+  },
+  "E074.1": {
+   "src": "data/processed/sentiment_timeseries.csv",
+   "url": "",
+   "verbatim": "mean -0.3183 median -0.3115 std 0.1815",
+   "state": "VERIFIED",
+   "claim": "Moyenne du score -0,318, médiane -0,311, écart-type 0,182"
+  },
+  "E051.1": {
+   "src": "output/convention_check.csv",
+   "url": "",
+   "verbatim": "convention_sign_retained,-1.000000",
+   "state": "VERIFIED",
+   "claim": "Vérification de la convention contre les décisions de taux : Pearson(sentiment, variation du taux de dépôt) = -0.285 (p = 0.035, n = 55) ; Spearman = -0.196 (p = 0.151) ; convention du guide infirmée, inversée selon H5"
+  },
+  "E066.1": {
+   "src": "output/correlations.csv#L2",
+   "url": "",
+   "verbatim": "eur_ret_j1,55,0.20953,0.124704,0.162316,0.236417",
+   "state": "VERIFIED",
+   "claim": "eur_ret_j1 : Pearson r = 0.210 (p = 0.125), Spearman ρ = 0.162 (p = 0.236), n = 55"
+  },
+  "E066.2": {
+   "src": "output/correlations.csv#L3",
+   "url": "",
+   "verbatim": "eur_ret_j5,55,0.258967,0.056243,0.155497,0.256952",
+   "state": "VERIFIED",
+   "claim": "eur_ret_j5 : Pearson r = 0.259 (p = 0.056), Spearman ρ = 0.155 (p = 0.257), n = 55"
+  },
+  "E058.1": {
+   "src": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2",
+   "url": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2",
+   "verbatim": "{\"total_count\": 0, \"results\": []}",
+   "state": "UNVERIFIABLE",
+   "claim": "OAT 10 ans BdF : série quotidienne TEC 10 identifiée (FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA) mais observations accessibles uniquement avec une clé API Webstat"
+  },
+  "E051.2": {
+   "src": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+   "verbatim": "Date (with effect from) Deposit facility Main refinancing operations Marginal lending facility",
+   "state": "VERIFIED",
+   "claim": "Décisions de taux par réunion : 12 hausses, 8 baisses, 35 statu quo (tableau officiel BCE)"
+  },
+  "E017.1": {
+   "src": "ref/guide.md#L39",
+   "url": "",
+   "verbatim": "Documents : Monetary policy statements publiés après chaque réunion du Conseil des gouverneurs (~8 par an).",
+   "state": "VERIFIED",
+   "claim": "Statements par année : {'2020': 8, '2021': 8, '2022': 8, '2023': 8, '2024': 8, '2025': 8, '2026': 7}"
+  },
+  "E040.1": {
+   "src": "src/scrape_ecb.py",
+   "url": "",
+   "verbatim": "DELAY_SEC = 2.0 # src: guide l.167",
+   "state": "VERIFIED",
+   "claim": "src/scrape_ecb.py : délai 2 s, user-agent explicite ; regex et index adaptés à la nouvelle arborescence BCE"
+  },
+  "E019.1": {
+   "src": "ref/guide.md#L44",
+   "url": "",
+   "verbatim": "Pas de press conference transcripts (Q&A), uniquement les statements écrits.",
+   "state": "VERIFIED",
+   "claim": "Q&A exclu : 0 fichier contient la phrase de transition vers le Q&A"
+  },
+  "E015.1": {
+   "src": "ref/guide.md#L37",
+   "url": "",
+   "verbatim": "Période : janvier 2020 à décembre 2026",
+   "state": "VERIFIED",
+   "claim": "Corpus couvrant 2020-01-23 → 2026-10-29 ; réunion de décembre 2026 non encore tenue au 2026-12-10"
+  },
+  "E043.2": {
+   "src": "https://sraf.nd.edu/loughranmcdonald-master-dictionary/",
+   "url": "https://sraf.nd.edu/loughranmcdonald-master-dictionary/",
+   "verbatim": "Updated: March, 2026 … Loughran-McDonald_MasterDictionary_1993-2025.csv",
+   "state": "VERIFIED",
+   "claim": "Page officielle SRAF : version 1993-2025, mise à jour de mars 2026"
+  },
+  "E046.1": {
+   "src": "notebooks/01_corpus_exploration.ipynb",
+   "url": "",
+   "verbatim": "Taille des listes LM : 347 positifs, 2345 négatifs, 297 incertitude",
+   "state": "VERIFIED",
+   "claim": "Listes LM : 347 positifs, 2345 négatifs, 297 incertitude (bornes 300-400 / 2200-2400 / 250-350)"
+  },
+  "E074.6": {
+   "src": "ref/guide.md#L766",
+   "url": "",
+   "verbatim": "LM a été construit sur rapports annuels d'entreprises US (10-K), pas sur communications de banques centrales.",
+   "state": "VERIFIED",
+   "claim": "LM a été construit sur les rapports annuels d'entreprises américaines (10-K)"
+  },
+  "E052.1": {
+   "src": "src/sentiment_lm.py",
+   "url": "",
+   "verbatim": "uncertainty = n_unc / n if n else 0.0",
+   "state": "VERIFIED",
+   "claim": "uncertainty_lm = n_unc / n_words ∈ [0,1] (min 0.0030, max 0.0277)"
+  },
+  "E011.1": {
+   "src": "data/processed/sentiment_timeseries.csv",
+   "url": "",
+   "verbatim": "SHA256 identique : 1bceed206d0bf851ffba65f9ea1b066a3f904e779e57ae5639e913b0381c157d",
+   "state": "VERIFIED",
+   "claim": "Deux exécutions successives de sentiment_lm.py donnent le même SHA256 de sentiment_timeseries.csv"
+  },
+  "E049.2": {
+   "src": "data/processed/sentiment_robustness.csv",
+   "url": "",
+   "verbatim": "Le projet retient (a) par défaut et documente (b) comme robustness check.",
+   "state": "VERIFIED",
+   "claim": "Robustesse option (b) lemmatisée (spaCy en_core_web_sm) : corrélation avec le score brut = 0.861"
+  },
+  "E047.1": {
+   "src": "https://huggingface.co/ProsusAI/finbert",
+   "url": "https://huggingface.co/ProsusAI/finbert",
+   "verbatim": "ProsusAI/finbert (page modèle, HTTP 200)",
+   "state": "VERIFIED",
+   "claim": "FinBERT non exécuté : pas de GPU (nvidia-smi absent), torch non installé ; branche optionnelle écartée selon H7"
+  },
+  "META.H5.1": {
+   "src": "output/convention_check.csv",
+   "url": "",
+   "verbatim": "convention_sign_retained,-1.000000",
+   "state": "VERIFIED",
+   "claim": "H5 appliquée : convention inversée (tercile hawkish = scores LM les plus bas) et inversion consignée dans le mémo"
+  },
+  "E057.1": {
+   "src": "https://finance.yahoo.com/quote/EURUSD=X",
+   "url": "https://finance.yahoo.com/quote/EURUSD=X",
+   "verbatim": "Date,eurusd / 2019-12-02,1.101904",
+   "state": "VERIFIED",
+   "claim": "EUR/USD via yfinance EURUSD=X : 1829 clôtures du 2019-12-02 au 2026-12-10"
+  },
+  "E062.1": {
+   "src": "src/market_data.py",
+   "url": "",
+   "verbatim": "Date du k-ième jour coté strictement après start_date (guide l.473-478).",
+   "state": "VERIFIED",
+   "claim": "J+1 / J+5 = 1er / 5e jour coté strictement après J0 (business_day_offset)"
+  },
+  "E063.1": {
+   "src": "src/market_data.py",
+   "url": "",
+   "verbatim": "row[\"eur_ret_j1\"] = np.log(row[\"eurusd_j1\"] / row[\"eurusd_j0\"]) # src: guide l.498",
+   "state": "VERIFIED",
+   "claim": "eur_ret = log(J+k / J0)"
+  },
+  "E060.1": {
+   "src": "https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA",
+   "url": "https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA",
+   "verbatim": "Quote not found for symbol: MLFR.PA",
+   "state": "UNVERIFIABLE",
+   "claim": "Replis OAT du guide indisponibles : MLFR.PA introuvable sur Yahoo (404) ; aucune série française quotidienne au FM de la BCE ; Bund exclu du périmètre (E020)"
+  },
+  "E056.1": {
+   "src": "data/processed/sentiment_timeseries.csv",
+   "url": "",
+   "verbatim": "min sentiment_lm au 2020-03-12 = -0.6667",
+   "state": "VERIFIED",
+   "claim": "Score minimal au 2020-03-12 (choc Covid, attendu mars 2020)"
+  },
+  "E074.3": {
+   "src": "output/descriptive_by_year.csv",
+   "url": "",
+   "verbatim": "year,n,sentiment_mean,hikes,cuts,holds,dfr_change_bp",
+   "state": "VERIFIED",
+   "claim": "Moyennes annuelles du score et décisions de taux par année"
+  },
+  "E055.1": {
+   "src": "ref/guide.md#L421",
+   "url": "",
+   "verbatim": "le plus haut score doit tomber sur un communiqué 2022–2023",
+   "state": "UNVERIFIABLE",
+   "claim": "« Score maximal sur 2022-2023 » : non vérifié, maximum au 2020-09-10 ; avec la convention inversée (H5), l'extrême hawkish tombe au 2020-03-12"
+  },
+  "E074.2": {
+   "src": "notebooks/01_corpus_exploration.ipynb",
+   "url": "",
+   "verbatim": "('decline', 83), ('against', 74), ('declined', 69), ('weaker', 60), ('weak', 53), ('tightening', 51) … ('easing', 42)",
+   "state": "VERIFIED",
+   "claim": "Mots négatifs LM les plus fréquents du corpus : decline (83), against (74), declined (69), weaker (60), weak (53), tightening (51) ; easing (42) aussi classé négatif"
+  },
+  "E054.1": {
+   "src": "data/processed/sentiment_timeseries.csv",
+   "url": "",
+   "verbatim": "std = 0.1815",
+   "state": "VERIFIED",
+   "claim": "Écart-type du score = 0.1815 ∈ [0.15, 0.35]"
+  },
+  "E074.7": {
+   "src": "data/processed/sentiment_robustness.csv",
+   "url": "",
+   "verbatim": "mean -0.1151 corr 0.8608",
+   "state": "VERIFIED",
+   "claim": "Variante lemmatisée : moyenne -0,115, corrélation 0,861 avec le score brut"
+  },
+  "E074.5": {
+   "src": "output/convention_check.csv",
+   "url": "",
+   "verbatim": "mean_sentiment_cut,-0.289289 mean_sentiment_hike,-0.387564 mean_sentiment_hold,-0.301208",
+   "state": "VERIFIED",
+   "claim": "Score moyen : hausses -0,388 (n=12), baisses -0,289 (n=8), statu quo -0,301 (n=35) ; Welch hausses/baisses p = 0,155"
+  },
+  "E067.1": {
+   "src": "output/correlations.csv#L2",
+   "url": "",
+   "verbatim": "eur_ret_j1,55,0.209530",
+   "state": "VERIFIED",
+   "claim": "Signe observé : corrélation brute sentiment/eur_ret_j1 = +0.210 ; sous la convention inversée, un ton hawkish s'accompagne d'un euro plus faible à J+1 (contraire au signe attendu, non significatif)"
+  },
+  "E012.1": {
+   "src": "output/correlations.csv#L3",
+   "url": "",
+   "verbatim": "eur_ret_j5,55,0.258967,0.056243",
+   "state": "VERIFIED",
+   "claim": "Au moins un résultat chiffré avec p < 0.10 : eur_ret_j5 Pearson r = 0.259 (p = 0.056)"
+  },
+  "E074.8": {
+   "src": "data/processed/merged_ecb_market.csv",
+   "url": "",
+   "verbatim": "median |eur_ret_j1| = 0.003538",
+   "state": "VERIFIED",
+   "claim": "Variation absolue médiane de l'EUR/USD à J+1 : 35 pb ; écart-type 56 pb"
+  },
+  "E068.1": {
+   "src": "output/ttest_hawkish_vs_dovish.csv#L2",
+   "url": "",
+   "verbatim": "eur_ret_j1,-1.400081,0.172459,135.0,0.280707,18,19",
+   "state": "VERIFIED",
+   "claim": "Terciles hawkish/dovish, EUR/USD J+1 : Welch t = -1.40 (p = 0.172), Mann-Whitney p = 0.281"
+  },
+  "E069.1": {
+   "src": "output/ols_summary.txt",
+   "url": "",
+   "verbatim": "sentiment_lm coef 0.0064",
+   "state": "VERIFIED",
+   "claim": "MCO HC3 eur_ret_j1 ~ sentiment + incertitude : coef sentiment = 0.00641 (p = 0.122), R² = 0.047, n = 55 ; régression OAT non estimable"
+  },
+  "E066.3": {
+   "src": "output/correlations.csv#L4",
+   "url": "",
+   "verbatim": "oat_bp_j1,0,nan,nan,nan,nan",
+   "state": "UNVERIFIABLE",
+   "claim": "oat_bp_j1 : corrélation non calculable (n = 0, données OAT manquantes)"
+  },
+  "E087.1": {
+   "src": "ref/guide.md#L765",
+   "url": "",
+   "verbatim": "Bag-of-words. Le score LM ignore l'ordre des mots et la négation.",
+   "state": "VERIFIED",
+   "claim": "Limites méthodologiques : bag-of-words, non-spécificité LM, taille d'échantillon, simultanéité, endogénéité"
+  },
+  "E074.10": {
+   "src": "notebooks/01_corpus_exploration.ipynb",
+   "url": "",
+   "verbatim": "('tightening', 51) … ('easing', 42)",
+   "state": "VERIFIED",
+   "claim": "Le score LM s'interprète ici comme un ton conjoncturel ; les mots tightening et easing, classés négatifs par LM, pèsent dans les deux sens"
+  },
+  "E088.1": {
+   "src": "ref/guide.md#L775",
+   "url": "",
+   "verbatim": "Fine-tuning BERT sur corpus BCE. Annoter manuellement 200 phrases en hawkish/dovish/neutre",
+   "state": "VERIFIED",
+   "claim": "Extensions : fine-tuning BERT, extraction d'aspects, Fed et BoE, haute fréquence, portefeuille FX, LLM annotateur"
+  },
+  "E074.9b": {
+   "src": ".git",
+   "url": "",
+   "verbatim": "git rev-parse --short HEAD = c09b74d",
+   "state": "VERIFIED",
+   "claim": "Code et données au commit c09b74d du dépôt local (remplace dd06fd7 après régénération des figures)"
+  },
+  "E066.4": {
+   "src": "output/correlations.csv#L5",
+   "url": "",
+   "verbatim": "oat_bp_j5,0,nan,nan,nan,nan",
+   "state": "UNVERIFIABLE",
+   "claim": "oat_bp_j5 : corrélation non calculable (n = 0, données OAT manquantes)"
+  },
+  "E074.4": {
+   "src": "output/terciles.csv",
+   "url": "",
+   "verbatim": "0.001196,0.000392,-0.001270",
+   "state": "VERIFIED",
+   "claim": "Variation moyenne EUR/USD à J+1 par tercile"
+  }
+ }
+}
