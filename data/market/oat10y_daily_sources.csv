@@ -1,0 +1,3 @@
+column_name,atom_id,source_url,verbatim,fetch_date
+date,E058.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,"Code série :;FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA — jours cotés, « - » écartés",2026-12-10
+oat10y,E058.4,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,Unité :;Pourcent (PC) — virgule décimale convertie ; SHA256 de l'export a19f8de0…,2026-12-10

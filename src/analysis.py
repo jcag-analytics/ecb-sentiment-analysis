@@ -164,8 +164,11 @@ def figures(m, q, sign):
     fig.savefig(f"{FIG}/fig02_sentiment_histogram.png", dpi=300)
     plt.close(fig)
     # Figure 3 — nuages de points (OAT si disponible, EUR/USD toujours)
-    for y, fname, ylab, scale in [("oat_bp_j1", "fig03_scatter_sentiment_oat.png", "Variation OAT 10 ans J0→J+1 (pb)", 1),
-                                  ("eur_ret_j1", "fig03b_scatter_sentiment_eurusd.png", "Variation log EUR/USD J0→J+1 (pb)", 1e4)]:
+    for y, fname, ylab, scale, title in [
+            ("oat_bp_j1", "fig03_scatter_sentiment_oat.png", "Variation OAT 10 ans J0→J+1 (pb)", 1,
+             "Score LM et variation de l'OAT 10 ans à J+1, par communiqué"),
+            ("eur_ret_j1", "fig03b_scatter_sentiment_eurusd.png", "Variation log EUR/USD J0→J+1 (pb)", 1e4,
+             "Score LM et variation de l'EUR/USD à J+1, par communiqué")]:
         sub = m[["sentiment_lm", y]].dropna()
         if len(sub) < 3:
             continue
@@ -176,19 +179,19 @@ def figures(m, q, sign):
         xs = np.linspace(sub.sentiment_lm.min(), sub.sentiment_lm.max(), 50)
         ax.plot(xs, a + b * xs, color=ORANGE, lw=2)
         r, p = pearsonr(sub.sentiment_lm, sub[y])
-        ax.text(0.98, 0.03, f"Droite MCO ; Pearson r = {r:.3f} (p = {p:.3f}), n = {len(sub)}",
-                transform=ax.transAxes, fontsize=7.5, color=INK, va="bottom", ha="right",
+        ax.text(0.98, 0.97, f"Droite MCO ; Pearson r = {r:.3f} (p = {p:.3f}), n = {len(sub)}",
+                transform=ax.transAxes, fontsize=7.5, color=INK, va="top", ha="right",
                 bbox=dict(facecolor="white", edgecolor="none", pad=1))
         ax.set_xlabel("Score LM")
         ax.set_ylabel(ylab)
-        ax.set_title(f"Score LM et {ylab.split(' J0')[0].lower()} à J+1, par communiqué", fontsize=9.5, loc="left")
+        ax.set_title(title, fontsize=9.5, loc="left")
         fig.tight_layout()
         fig.savefig(f"{FIG}/{fname}", dpi=300)
         plt.close(fig)
     # Figure 4 — moyennes par tercile avec IC 95 %
     t = pd.read_csv(f"{OUT}/terciles.csv")
     vars_ok = [v for v in ["eur_ret_j1", "oat_bp_j1"] if v in set(t.variable)]
-    fig, axes = plt.subplots(1, len(vars_ok), figsize=(max(5.5, 3.4 * len(vars_ok)), 3.4), squeeze=False)
+    fig, axes = plt.subplots(1, len(vars_ok), figsize=(max(5.5, 3.4 * len(vars_ok)), 3.1), squeeze=False)
     for ax, v in zip(axes[0], vars_ok):
         s = t[t.variable == v].set_index("tercile").reindex(["dovish", "neutral", "hawkish"])
         sc = 1e4 if v.startswith("eur") else 1

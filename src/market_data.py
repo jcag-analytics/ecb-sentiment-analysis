@@ -15,6 +15,7 @@ Sources :
 import glob
 import io
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -45,7 +46,19 @@ def fetch_eurusd(start=START, end=END, out=EURUSD_CSV):
 
 
 def _parse_webstat_csv(text):
-    """Lit un export Webstat (séparateur ; ou ,) et renvoie un DataFrame (date, oat10y)."""
+    """Lit un export Webstat et renvoie un DataFrame (date, oat10y).
+
+    Deux formats acceptés :
+    - export manuel du portail (fr) : lignes d'en-tête « Titre :;… », « Code série :;… », puis
+      une ligne « AAAA-MM-JJ;valeur » par jour, virgule décimale, « - » pour les jours sans cotation ;
+    - export de l'API (colonnes time_period / obs_value).
+    """
+    rows = re.findall(r"^(\d{4}-\d{2}-\d{2});([^;\r\n]*)\s*$", text, flags=re.M)
+    if rows and "obs_value" not in text[:2000].lower():
+        out = pd.DataFrame(rows, columns=["date", "oat10y"])
+        out["date"] = pd.to_datetime(out["date"])
+        out["oat10y"] = pd.to_numeric(out["oat10y"].str.replace(",", "."), errors="coerce")  # « - » → NaN
+        return out.dropna()
     sep = ";" if text.count(";") > text.count(",") else ","
     raw = pd.read_csv(io.StringIO(text), sep=sep)
     cols = {c.lower(): c for c in raw.columns}

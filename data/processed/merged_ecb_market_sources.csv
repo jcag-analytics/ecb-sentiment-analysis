@@ -5,8 +5,8 @@ eurusd_j1,E062.1,https://finance.yahoo.com/quote/EURUSD=X,clôture du 1er jour c
 eurusd_j5,E062.1,https://finance.yahoo.com/quote/EURUSD=X,clôture du 5e jour coté suivant,2026-12-10
 eur_ret_j1,E063.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L498,np.log(eur_j1 / eur_j0),2026-12-10
 eur_ret_j5,E063.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L499,np.log(eur_j5 / eur_j0),2026-12-10
-oat10y_j0,E058.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,UNVERIFIABLE : données OAT non disponibles (clé API Webstat requise),2026-12-10
-oat10y_j1,E058.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,UNVERIFIABLE,2026-12-10
-oat10y_j5,E058.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,UNVERIFIABLE,2026-12-10
-oat_bp_j1,E064.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L504,(oat_j1 - oat_j0) * 100 — colonne vide,2026-12-10
-oat_bp_j5,E064.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L505,(oat_j5 - oat_j0) * 100 — colonne vide,2026-12-10
+oat10y_j0,E058.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,TEC 10 du jour du communiqué (export Webstat du 2026-12-10),2026-12-10
+oat10y_j1,E062.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,TEC 10 du 1er jour coté suivant,2026-12-10
+oat10y_j5,E062.1,https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA,TEC 10 du 5e jour coté suivant,2026-12-10
+oat_bp_j1,E064.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L504,(oat_j1 - oat_j0) * 100,2026-12-10
+oat_bp_j5,E064.1,file:///home/claude/ecb-sentiment-analysis/ref/guide.md#L505,(oat_j5 - oat_j0) * 100,2026-12-10

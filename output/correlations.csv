@@ -1,5 +1,5 @@
 variable,n,pearson_r,pearson_p,spearman_rho,spearman_p,status
 eur_ret_j1,55,0.209530,0.124704,0.162316,0.236417,ok
 eur_ret_j5,55,0.258967,0.056243,0.155497,0.256952,ok
-oat_bp_j1,0,,,,,données indisponibles
-oat_bp_j5,0,,,,,données indisponibles
+oat_bp_j1,55,-0.116191,0.398240,0.022410,0.870991,ok
+oat_bp_j5,55,-0.202847,0.137467,-0.092356,0.502456,ok
