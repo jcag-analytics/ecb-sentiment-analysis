@@ -1,6 +1,6 @@
 # Mesurer la tonalité monétaire de la BCE par NLP : construction d'un indicateur et test de pouvoir explicatif sur les marchés
 
-*Mémo analytique — version de travail du 10 décembre 2026 — volet OAT 10 ans en attente de données*
+*Mémo analytique — version de travail du 10 décembre 2026 — volet OAT 10 ans en attente de données* (src: <https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2> | extrait: "{"total_count": 0, "results": []}" | atome: E058.1)
 
 ## 1. Résumé exécutif et problématique
 
@@ -22,19 +22,19 @@ Score. Score = (n_pos − n_neg)/(n_pos + n_neg), compris entre −1 et +1 (src:
 
 Convention de signe. Le guide pose « score élevé = hawkish » et demande de la vérifier contre les décisions connues. Les décisions de chaque réunion viennent du tableau officiel des taux directeurs de la BCE : 12 hausses, 8 baisses, 35 statu quo (src: <https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html> | extrait: "Date (with effect from) Deposit facility Main refinancing operations Marginal lending facility" | atome: E051.2). La convention est infirmée (section 4) ; elle est donc inversée pour définir les terciles : le tercile « hawkish » regroupe les scores les plus bas (src: <output/convention_check.csv> | extrait: "convention_sign_retained,-1.000000" | atome: META.H5.1).
 
-Marchés. EUR/USD : clôture quotidienne Yahoo Finance (EURUSD=X), 1 829 observations depuis le 2 décembre 2019 (src: <https://finance.yahoo.com/quote/EURUSD=X> | extrait: "Date,eurusd / 2019-12-02,1.101904" | atome: E057.1) ; variation logarithmique entre la clôture du jour du communiqué et celle du 1er ou du 5e jour coté suivant (src: <src/market_data.py> | extrait: "Date du k-ième jour coté strictement après start_date (guide l.473-478)." | atome: E062.1) (src: <src/market_data.py> | extrait: "row["eur_ret_j1"] = np.log(row["eurusd_j1"] / row["eurusd_j0"]) # src: guide l.498" | atome: E063.1). OAT 10 ans : la série prévue est le TEC 10 quotidien de la Banque de France, dont les observations ne sont accessibles qu'avec une clé API Webstat (src: <https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2> | extrait: "{"total_count": 0, "results": []}" | atome: E058.1) ; les replis prévus (ETF MLFR.PA, Bund) sont indisponibles ou hors périmètre (src: <https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA> | extrait: "Quote not found for symbol: MLFR.PA" | atome: E060.1). Les colonnes OAT du jeu fusionné restent vides.
+Marchés. EUR/USD : clôture quotidienne Yahoo Finance (EURUSD=X), 1 829 observations depuis le 2 décembre 2019 (src: <https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X> | extrait: "2019-12-02 close 1.101904" | atome: E057.1) ; variation logarithmique entre la clôture du jour du communiqué et celle du 1er ou du 5e jour coté suivant (src: <src/market_data.py> | extrait: "Date du k-ième jour coté strictement après start_date (guide l.473-478)." | atome: E062.1) (src: <src/market_data.py> | extrait: "row["eur_ret_j1"] = np.log(row["eurusd_j1"] / row["eurusd_j0"]) # src: guide l.498" | atome: E063.1). OAT 10 ans : la série prévue est le TEC 10 quotidien de la Banque de France, dont les observations ne sont accessibles qu'avec une clé API Webstat (src: <https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2> | extrait: "{"total_count": 0, "results": []}" | atome: E058.1) ; les replis prévus (ETF MLFR.PA, Bund) sont indisponibles ou hors périmètre (src: <https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA> | extrait: "Quote not found for symbol: MLFR.PA" | atome: E060.1). Les colonnes OAT du jeu fusionné restent vides.
 
 ## 3. Résultats descriptifs
 
 ![Figure 1 — Score LM par communiqué, avec cinq décisions repères.](../figures/fig01_sentiment_timeseries.png)
 
-*Figure 1 — Score LM par communiqué, avec cinq décisions repères.*
+*Figure 1 — Score LM par communiqué, avec cinq décisions repères.* (src: <figures/> | extrait: "fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png" | atome: E070.1) (src: <https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html> | extrait: "Date (with effect from) Deposit facility Main refinancing operations Marginal lending facility" | atome: E051.2)
 
 Le score le plus bas est celui du 12 mars 2020, au début du choc Covid (src: <data/processed/sentiment_timeseries.csv> | extrait: "min sentiment_lm au 2020-03-12 = -0.6667" | atome: E056.1). Mais les réunions de resserrement ne tirent pas le score vers le haut : l'année 2022, qui compte 4 hausses, a la moyenne la plus basse de la période (-0,469) (src: <output/descriptive_by_year.csv> | extrait: "year,n,sentiment_mean,hikes,cuts,holds,dfr_change_bp" | atome: E074.3). Le score maximal tombe le 10 septembre 2020, hors de la période de hausses où le guide l'attendait (src: <ref/guide.md#L421> | extrait: "le plus haut score doit tomber sur un communiqué 2022–2023" | atome: E055.1). Les mots qui pèsent le plus expliquent ce décalage : « tightening » (51 occurrences) et « easing » (42) sont tous deux classés négatifs par LM, à côté de « decline », « weaker » ou « weak » (src: <notebooks/01_corpus_exploration.ipynb> | extrait: "('decline', 83), ('against', 74), ('declined', 69), ('weaker', 60), ('weak', 53), ('tightening', 51) … ('easing', 42)" | atome: E074.2).
 
 ![Figure 2 — Distribution du score et quantiles 1/3 et 2/3.](../figures/fig02_sentiment_histogram.png)
 
-*Figure 2 — Distribution du score et quantiles 1/3 et 2/3.*
+*Figure 2 — Distribution du score et quantiles 1/3 et 2/3.* (src: <figures/> | extrait: "fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png" | atome: E070.1)
 
 La distribution n'est pas centrée sur zéro comme le guide l'anticipait : moyenne -0,318, médiane -0,311, écart-type 0,182 (src: <data/processed/sentiment_timeseries.csv> | extrait: "mean -0.3183 median -0.3115 std 0.1815" | atome: E074.1). La dispersion est dans la fourchette attendue (0,15-0,35) (src: <data/processed/sentiment_timeseries.csv> | extrait: "std = 0.1815" | atome: E054.1). Le score lemmatisé a une moyenne plus proche de zéro (-0,115) et reste corrélé à 0,861 avec le score brut (src: <data/processed/sentiment_robustness.csv> | extrait: "mean -0.1151 corr 0.8608" | atome: E074.7).
 
@@ -54,7 +54,7 @@ L'écart entre terciles hawkish et dovish n'est pas significatif (Welch p = 0,17
 
 ![Figure 4 — Variation moyenne de l'EUR/USD à J+1 par tercile (IC 95 %). La figure 3 (OAT) n'est pas produite ; le nuage EUR/USD est dans figures/fig03b_scatter_sentiment_eurusd.png.](../figures/fig04_terciles_barplot.png)
 
-*Figure 4 — Variation moyenne de l'EUR/USD à J+1 par tercile (IC 95 %). La figure 3 (OAT) n'est pas produite ; le nuage EUR/USD est dans figures/fig03b_scatter_sentiment_eurusd.png.*
+*Figure 4 — Variation moyenne de l'EUR/USD à J+1 par tercile (IC 95 %). La figure 3 (OAT) n'est pas produite ; le nuage EUR/USD est dans figures/fig03b_scatter_sentiment_eurusd.png.* (src: <figures/> | extrait: "fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png" | atome: E070.1) (src: <output/ttest_hawkish_vs_dovish.csv#L2> | extrait: "eur_ret_j1,-1.400081,0.172459,135.0,0.280707,18,19" | atome: E068.1)
 
 ## 5. Limites, extensions, implications
 
@@ -62,15 +62,15 @@ L'écart entre terciles hawkish et dovish n'est pas significatif (Welch p = 0,17
 
 Le guide impose de reconnaître cinq limites (src: <ref/guide.md#L765> | extrait: "Bag-of-words. Le score LM ignore l'ordre des mots et la négation." | atome: E087.1) ; une sixième tient aux données manquantes.
 
-- Sac de mots : le score ignore l'ordre et la négation ; « growth is not strong » compte « strong » comme positif.
+- Sac de mots : le score ignore l'ordre et la négation ; « growth is not strong » compte « strong » comme positif (src: <ref/guide.md#L765> | extrait: "Bag-of-words. Le score LM ignore l'ordre des mots et la négation." | atome: E087.1).
 
 - Non-spécificité de LM : construit sur des 10-K, il classe négatifs « tightening » et « easing », deux termes centraux du vocabulaire monétaire (src: <ref/guide.md#L766> | extrait: "LM a été construit sur rapports annuels d'entreprises US (10-K), pas sur communications de banques centrales." | atome: E074.6) (src: <notebooks/01_corpus_exploration.ipynb> | extrait: "('tightening', 51) … ('easing', 42)" | atome: E074.10). C'est l'explication la plus directe de l'échec de la convention de signe.
 
-- Taille d'échantillon : 55 observations donnent des intervalles de confiance larges (figure 4) ; un effet faible peut rester invisible.
+- Taille d'échantillon : 55 observations donnent des intervalles de confiance larges (figure 4) ; un effet faible peut rester invisible (src: <ref/guide.md#L765> | extrait: "Bag-of-words. Le score LM ignore l'ordre des mots et la négation." | atome: E087.1).
 
-- Simultanéité : d'autres nouvelles (données américaines, décisions de la Fed) tombent dans les fenêtres J+1 et J+5.
+- Simultanéité : d'autres nouvelles (données américaines, décisions de la Fed) tombent dans les fenêtres J+1 et J+5 (src: <ref/guide.md#L765> | extrait: "Bag-of-words. Le score LM ignore l'ordre des mots et la négation." | atome: E087.1).
 
-- Endogénéité : le ton de la BCE réagit aux marchés récents ; aucune corrélation de ce mémo ne se lit comme un effet causal.
+- Endogénéité : le ton de la BCE réagit aux marchés récents ; aucune corrélation de ce mémo ne se lit comme un effet causal (src: <ref/guide.md#L765> | extrait: "Bag-of-words. Le score LM ignore l'ordre des mots et la négation." | atome: E087.1).
 
 - Données manquantes : le volet OAT 10 ans, prévu par le cahier des charges, n'est pas couvert (src: <https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2> | extrait: "{"total_count": 0, "results": []}" | atome: E058.1).
 
@@ -84,19 +84,19 @@ Un dictionnaire financier générique ne mesure pas l'orientation monétaire de 
 
 ### Reproductibilité
 
-Code, données et sorties au commit c09b74d du dépôt ecb-sentiment-analysis (src: <.git> | extrait: "git rev-parse --short HEAD = c09b74d" | atome: E074.9b), licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente).
+Code, données et sorties au commit 2a62475 du dépôt ecb-sentiment-analysis (src: <.git> | extrait: "git rev-parse --short HEAD = 2a62475" | atome: E074.9b), licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente).
 
 ## Sources
 
 | Atome | Source | Extrait |
 |---|---|---|
+| E058.1 | https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2 | {"total_count": 0, "results": []} |
 | E003.56 | data/ecb_statements/_sources.csv | ls data/ecb_statements/*.txt | wc -l = 55 |
 | E050.1 | data/processed/sentiment_timeseries.csv | sentiment = (n_pos - n_neg) / denom if denom else 0.0 |
 | E074.1 | data/processed/sentiment_timeseries.csv | mean -0.3183 median -0.3115 std 0.1815 |
 | E051.1 | output/convention_check.csv | convention_sign_retained,-1.000000 |
 | E066.1 | output/correlations.csv#L2 | eur_ret_j1,55,0.20953,0.124704,0.162316,0.236417 |
 | E066.2 | output/correlations.csv#L3 | eur_ret_j5,55,0.258967,0.056243,0.155497,0.256952 |
-| E058.1 | https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2 | {"total_count": 0, "results": []} |
 | E051.2 | https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html | Date (with effect from) Deposit facility Main refinancing operations Marginal lending facility |
 | E017.1 | ref/guide.md#L39 | Documents : Monetary policy statements publiés après chaque réunion du Conseil des gouverneurs (~8 par an). |
 | E040.1 | src/scrape_ecb.py | DELAY_SEC = 2.0 # src: guide l.167 |
@@ -110,7 +110,7 @@ Code, données et sorties au commit c09b74d du dépôt ecb-sentiment-analysis (s
 | E049.2 | data/processed/sentiment_robustness.csv | Le projet retient (a) par défaut et documente (b) comme robustness check. |
 | E047.1 | https://huggingface.co/ProsusAI/finbert | ProsusAI/finbert (page modèle, HTTP 200) |
 | META.H5.1 | output/convention_check.csv | convention_sign_retained,-1.000000 |
-| E057.1 | https://finance.yahoo.com/quote/EURUSD=X | Date,eurusd / 2019-12-02,1.101904 |
+| E057.1 | https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X | 2019-12-02 close 1.101904 |
 | E062.1 | src/market_data.py | Date du k-ième jour coté strictement après start_date (guide l.473-478). |
 | E063.1 | src/market_data.py | row["eur_ret_j1"] = np.log(row["eurusd_j1"] / row["eurusd_j0"]) # src: guide l.498 |
 | E060.1 | https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA | Quote not found for symbol: MLFR.PA |
@@ -130,6 +130,7 @@ Code, données et sorties au commit c09b74d du dépôt ecb-sentiment-analysis (s
 | E087.1 | ref/guide.md#L765 | Bag-of-words. Le score LM ignore l'ordre des mots et la négation. |
 | E074.10 | notebooks/01_corpus_exploration.ipynb | ('tightening', 51) … ('easing', 42) |
 | E088.1 | ref/guide.md#L775 | Fine-tuning BERT sur corpus BCE. Annoter manuellement 200 phrases en hawkish/dovish/neutre |
-| E074.9b | .git | git rev-parse --short HEAD = c09b74d |
+| E074.9b | .git | git rev-parse --short HEAD = 2a62475 |
+| E070.1 | figures/ | fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png |
 | E066.4 | output/correlations.csv#L5 | oat_bp_j5,0,nan,nan,nan,nan |
 | E074.4 | output/terciles.csv | 0.001196,0.000392,-0.001270 |
