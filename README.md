@@ -44,7 +44,7 @@ Tous les chiffres viennent de `output/` ; discussion complète dans `memo/memo.d
 | Point du guide | Écart | Raison |
 |---|---|---|
 | Script de collecte (l.191-209) | index lu via les fichiers annuels `index_include.en.html`, nouvelle forme d'URL | le site de la BCE a changé d'arborescence |
-| Dictionnaire 1993-2021 (l.258) | version 1993-2025 | version la plus récente publiée (H2) |
+| Dictionnaire 1993-2021 (l.258) | version 1993-2025 | version la plus récente publiée (H2, atome META.H2.1) |
 | Tokenisation (l.378) | apostrophes séparatrices | règle écrite l.339 ; aucun effet sur les comptes LM |
 | Mémo PDF (l.23) | `memo/memo.docx` | format éditable (H1) |
 | Convention hawkish (l.352) | inversée | infirmée par les décisions de taux (H5) |

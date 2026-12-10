@@ -80,11 +80,11 @@ Annoter quelques centaines de phrases BCE en hawkish/dovish/neutre et affiner un
 
 ### Implications pour un économiste de marché
 
-Un dictionnaire financier générique ne mesure pas l'orientation monétaire de la BCE : il mesure le ton conjoncturel du texte, sombre quand l'inflation et les risques dominent, ce qui coïncide avec les phases de resserrement. Utilisé tel quel dans un tableau de bord, il donnerait un signal de sens contraire à l'intuition. Il reste utile pour objectiver le ton conjoncturel d'un communiqué à l'autre et pour repérer des écarts entre ce ton et les anticipations de marché, à condition d'être relu à côté des décisions.
+Un dictionnaire financier générique ne mesure pas l'orientation monétaire de la BCE : il mesure le ton conjoncturel du texte, sombre quand l'inflation et les risques dominent, ce qui coïncide avec les phases de resserrement. Utilisé tel quel dans un tableau de bord, il donnerait un signal de sens contraire à l'intuition. Il reste utile pour objectiver le ton conjoncturel d'un communiqué à l'autre et pour repérer des écarts entre ce ton et les anticipations de marché, à condition d'être relu à côté des décisions (src: <output/convention_check.csv> | extrait: "convention_sign_retained,-1.000000" | atome: E051.1) (src: <notebooks/01_corpus_exploration.ipynb> | extrait: "('tightening', 51) … ('easing', 42)" | atome: E074.10).
 
 ### Reproductibilité
 
-Code, données et sorties au commit 2a62475 du dépôt ecb-sentiment-analysis (src: <.git> | extrait: "git rev-parse --short HEAD = 2a62475" | atome: E074.9b), licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente).
+Code, données et sorties au commit 4a23735 du dépôt ecb-sentiment-analysis (src: <.git> | extrait: "git rev-parse --short HEAD = 4a23735" | atome: E074.9b), licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente).
 
 ## Sources
 
@@ -130,7 +130,7 @@ Code, données et sorties au commit 2a62475 du dépôt ecb-sentiment-analysis (s
 | E087.1 | ref/guide.md#L765 | Bag-of-words. Le score LM ignore l'ordre des mots et la négation. |
 | E074.10 | notebooks/01_corpus_exploration.ipynb | ('tightening', 51) … ('easing', 42) |
 | E088.1 | ref/guide.md#L775 | Fine-tuning BERT sur corpus BCE. Annoter manuellement 200 phrases en hawkish/dovish/neutre |
-| E074.9b | .git | git rev-parse --short HEAD = 2a62475 |
+| E074.9b | .git | git rev-parse --short HEAD = 4a23735 |
 | E070.1 | figures/ | fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png |
 | E066.4 | output/correlations.csv#L5 | oat_bp_j5,0,nan,nan,nan,nan |
 | E074.4 | output/terciles.csv | 0.001196,0.000392,-0.001270 |
