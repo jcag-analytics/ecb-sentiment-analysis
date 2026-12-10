@@ -63,6 +63,8 @@ Tous les chiffres viennent de `output/` ; discussion complète dans `memo/memo.d
 
 MIT, voir [`LICENSE`](LICENSE).
 
+
+
 <!-- controles:debut -->
 ## Contrôles et conformité
 
@@ -70,15 +72,28 @@ Contrôles exécutés le 2026-12-10 ; chemins `ref/…` = guide et prompt du pro
 
 | Contrôle | Source | Atome |
 |---|---|---|
+| Indicateur LM 2020-2026 construit (55 valeurs) | [`data/processed/sentiment_timeseries.csv`](data/processed/sentiment_timeseries.csv) | E001.1 |
 | Pipeline reproductible : src/*.py orchestré par run.py, notebooks 01-03 exécutés | [`run.py`](run.py) | E004.1 |
 | sentiment_timeseries.csv : colonnes ['date', 'n_words', 'n_pos', 'n_neg', 'n_unc', 'sentiment_lm', 'uncertainty_lm'] ; 55 lignes = 55 fichiers | [`data/processed/sentiment_timeseries.csv#L1`](data/processed/sentiment_timeseries.csv) | E005.1 |
 | merged_ecb_market.csv contient les colonnes du guide (l.22 et l.507-509) ; colonnes OAT vides | [`data/processed/merged_ecb_market.csv#L1`](data/processed/merged_ecb_market.csv) | E006.1 |
+| Mémo livré en .docx (memo/memo.docx) selon H1 ; aucun PDF primaire | [`memo/memo.docx`](memo/memo.docx) | E007.1 |
+| Vidéo 5 min non produite (livrable optionnel) | `ref/guide.md#L25` | E009.1 |
+| python run.py exécuté sans erreur depuis un clone neuf dans python:3.11-slim (Docker) ; sorties identiques au SHA256 près ; OAT absente | [`log/t7_docker_log.txt`](log/t7_docker_log.txt) | E010.1 |
+| Docstrings de module dans src/*.py, README.md et LICENSE (MIT) présents ; titulaire du copyright à compléter | [`LICENSE#L1`](LICENSE) | E013.1 |
+| Sources avec URL et date de collecte : 6 fichiers compagnons + tableau Données du README | [`README.md`](README.md) | E014.1 |
 | Tous les fichiers proviennent des pages .en.html (version anglaise) | [`data/ecb_statements/_sources.csv`](data/ecb_statements/_sources.csv) | E016.1 |
 | Aucune colonne Bund ni spread dans merged_ecb_market.csv | [`data/processed/merged_ecb_market.csv#L1`](data/processed/merged_ecb_market.csv) | E020.1 |
 | Données de marché en clôtures journalières uniquement | [`data/market/eurusd_daily.csv#L1`](data/market/eurusd_daily.csv) | E021.1 |
+| Aucune métrique de stratégie de trading (Sharpe, P&L) dans output/ | [`output/`](output/) | E022.1 |
 | Python 3.13.18 (≥ 3.11) | `ref/guide.md#L51` | E023.1 |
+| Les 12 bibliothèques du guide figurent dans requirements.txt | [`requirements.txt`](requirements.txt) | E024.1 |
 | Bibliothèques FinBERT (transformers, torch) non installées : branche optionnelle, sans GPU (H7) | `ref/guide.md#L51` | E025.1 |
+| Arborescence : data/{ecb_statements,lexicons,market,processed}, src/, notebooks/, figures/, memo/, run.py ; ajouts output/ et scripts/ | [`README.md`](README.md) | E026.1 |
+| requirements.txt reprend la liste du guide, plus lxml, nbformat, nbconvert, ipykernel | [`requirements.txt#L1`](requirements.txt) | E027.1 |
+| .gitignore reprend les 6 lignes du guide et ajoute les fichiers bruts et d'audit | `.gitignore#L1` | E028.1 |
 | np.random.seed(42) présent dans les 3 notebooks | [`notebooks/`](notebooks/) | E030.1 |
+| Exécution compressée en une session (2026-12-10) au lieu de 7 semaines | `ref/guide.md#L141` | E031.1 |
+| 55 fichiers ≥ 45 | [`data/ecb_statements/_sources.csv`](data/ecb_statements/_sources.csv) | E032.1 |
 | Jalon S3 : sentiment_timeseries.csv existe et sa distribution est contrôlée (figures/fig02_sentiment_histogram.png) | [`figures/fig02_sentiment_histogram.png`](figures/fig02_sentiment_histogram.png) | E033.1 |
 | Jalon S5 : au moins un coefficient de corrélation chiffré avec p-value (EUR/USD) | [`output/correlations.csv#L2`](output/correlations.csv) | E034.1 |
 | URL d'index du guide accessible ; redirection 301 vers /press/press_conference/monetary-policy-statement/html/index.en.html (HTTP 200) | [www.ecb.europa.eu](https://www.ecb.europa.eu/press/pressconf/html/index.en.html) | E036.1 |
@@ -93,7 +108,21 @@ Contrôles exécutés le 2026-12-10 ; chemins `ref/…` = guide et prompt du pro
 | n_pos > 5 et n_neg > 5 pour chaque communiqué (min n_pos 7, min n_neg 15) | [`data/processed/sentiment_timeseries.csv`](data/processed/sentiment_timeseries.csv) | E054.3 |
 | Série EUR/USD démarrée au premier jour coté ≥ 2019-12-01 : 2019-12-02 (le 1er décembre 2019 était un dimanche) | `ref/guide.md#L451` | E061.1 |
 | eur_ret_j1 non nul pour 100% des lignes (seuil 90 %) | [`data/processed/merged_ecb_market.csv`](data/processed/merged_ecb_market.csv) | E065.1 |
+| memo.docx : page 11906×16838 DXA (A4), marges 1134 DXA (2 cm), Times New Roman 11 pt, interligne 276/240 = 1,15 ; rendu : 5 pages de corps + 2 pages de table des sources | [`memo/memo.docx`](memo/memo.docx) | E071.1 |
+| Mémo rédigé en français | [`memo/memo.md#L1`](memo/memo.md) | E072.1 |
+| Source Markdown memo/memo.md ; .docx produit par scripts/build_memo_docx.js (docx-js) au lieu de Pandoc | [`memo/memo.md`](memo/memo.md) | E073.1 |
+| Plan du mémo en 5 parties : ['1. Résumé exécutif et problématique', '2. Données et méthodologie', '3. Résultats descriptifs', '4. Résultats économétriques', '5. Limites, extensions, implications'] | [`memo/memo.md`](memo/memo.md) | E074.11 |
 | Code et données au commit dd06fd7 du dépôt local | `.git` | E074.9 |
+| Commande Pandoc→PDF non utilisée (H1) ; génération .docx par script | [`scripts/build_memo_docx.js`](scripts/build_memo_docx.js) | E075.1 |
+| Aucun fichier de data/processed/ ne dépasse 10 Mo | [`data/processed/`](data/processed/) | E077.1 |
+| Aucune clé API ni adresse e-mail privée dans les fichiers versionnés (user-agent sans e-mail) | [`src/scrape_ecb.py`](src/scrape_ecb.py) | E078.1 |
+| README : titre et pitch, Pour lancer le pipeline, Données, Résultats clés, Citation, Licence, Sources | [`README.md`](README.md) | E080.1 |
+| Script vidéo non produit (livrable optionnel) | `ref/guide.md#L686` | E081.1 |
+| Fichier video/ecb_sentiment_5min.mp4 absent (optionnel) | `ref/guide.md#L698` | E082.1 |
+| Checklist finale exécutée par scripts/final_audit.py (T1-T9) : 7/9 PASS | [`audit/audit_results.csv`](audit/audit_results.csv) | E083.1 |
+| Formation IBM SkillsBuild : action humaine hors pipeline | `ref/guide.md#L733` | E084.1 |
+| Formation Kaggle : action humaine hors pipeline | `ref/guide.md#L741` | E085.1 |
+| Risques matérialisés : changement d'URL BCE (contourné), BdF indisponible (bloquant), FinBERT sans GPU (non livré), résultat non significatif (rapporté) ; structure des communiqués contrôlée | [`README.md`](README.md) | E086.1 |
 | H2 appliquée : version 1993-2021 remplacée, version 1993-2025 retenue | [sraf.nd.edu](https://sraf.nd.edu/loughranmcdonald-master-dictionary/) | META.H2.1 |
 <!-- controles:fin -->
 
