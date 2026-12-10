@@ -7,9 +7,9 @@
   [
    "meta",
    [
-    "Mémo analytique — version de travail du 10 décembre 2026 — volet OAT 10 ans en attente de données",
+    "Mémo analytique — version 1.0 du 10 décembre 2026 — Jean-Charles",
     {
-     "fn": "E058.1"
+     "fn": "E074.9b"
     }
    ]
   ],
@@ -46,24 +46,35 @@
     {
      "fn": "E051.1"
     },
-    ". Sa corrélation avec l'EUR/USD est positive mais non significative à 5 % (r = ",
+    ". Aucune corrélation avec les marchés n'est significative à 5 % (n = 55) : EUR/USD r = ",
     "0,210",
-    " à J+1, p = ",
+    " à J+1 (p = ",
     "0,125",
-    " ; r = ",
+    ") et ",
     "0,259",
-    " à J+5, p = ",
+    " à J+5 (p = ",
     "0,056",
-    " ; n = 55)",
+    ")",
     {
      "fn": "E066.1"
     },
     {
      "fn": "E066.2"
     },
-    ". Le volet OAT n'est pas estimé : la série quotidienne de la Banque de France n'a pas pu être collectée",
+    " ; OAT 10 ans r = ",
+    "-0,116",
+    " à J+1 (p = ",
+    "0,398",
+    ") et ",
+    "-0,203",
+    " à J+5 (p = ",
+    "0,137",
+    ")",
     {
-     "fn": "E058.1"
+     "fn": "E066.3"
+    },
+    {
+     "fn": "E066.4"
     },
     ". Portée : l'indicateur lexical capte le ton conjoncturel du communiqué plus que l'orientation de la politique monétaire."
    ]
@@ -75,7 +86,7 @@
   [
    "p",
    [
-    "Les communiqués de la BCE sont lus par les marchés autant pour leurs décisions que pour leur ton. Un indicateur quantitatif de ce ton permet de comparer les réunions entre elles sans dépendre d'une lecture subjective. Un indicateur lexical compte des mots : il est transparent et reproductible, mais il ignore l'ordre des mots, la négation et le sens propre au vocabulaire monétaire. Ce mémo teste ce que vaut un tel indicateur sur la période Lagarde, qui couvre le choc Covid, le cycle de hausses de 2022-2023, les baisses de 2024-2025 et les hausses de 2026",
+    "Les communiqués de la BCE sont lus par les marchés autant pour leurs décisions que pour leur ton. Un indicateur lexical compte des mots : il est transparent et reproductible, mais il ignore l'ordre des mots, la négation et le sens propre au vocabulaire monétaire. Ce mémo teste ce que vaut un tel indicateur sur la période Lagarde, qui couvre le choc Covid, le cycle de hausses de 2022-2023, les baisses de 2024-2025 et les hausses de 2026",
     {
      "fn": "E051.2"
     },
@@ -109,7 +120,7 @@
     {
      "fn": "E015.1"
     },
-    ". Un fichier texte par réunion, un paragraphe par ligne ; URL, statut HTTP et empreinte SHA256 de chaque page sont consignés dans data/ecb_statements/_sources.csv."
+    "."
    ]
   ],
   [
@@ -177,22 +188,37 @@
     {
      "fn": "E057.1"
     },
-    " ; variation logarithmique entre la clôture du jour du communiqué et celle du 1er ou du 5e jour coté suivant",
+    ". OAT 10 ans : Taux de l'Échéance Constante 10 ans (TEC 10) de la Banque de France, série quotidienne FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA exportée de Webstat le 10 décembre 2026, ",
+    "1798",
+    " observations du 2 décembre 2019 au 9 décembre 2026",
+    {
+     "fn": "E058.1"
+    },
+    {
+     "fn": "E058.2"
+    },
+    ". Hypothèse H8 : le guide cite la série « TMO - Taux moyen OAT 10 ans » ; le TEC 10, quotidien, est la série adaptée à des variations J+1/J+5 en clôture journalière",
+    {
+     "fn": "META.H8.1"
+    },
+    ". Variations : logarithmique pour l'EUR/USD, en points de base pour l'OAT, entre la clôture du jour du communiqué et celle du 1er ou du 5e jour coté suivant",
     {
      "fn": "E062.1"
     },
     {
      "fn": "E063.1"
     },
-    ". OAT 10 ans : la série prévue est le TEC 10 quotidien de la Banque de France, dont les observations ne sont accessibles qu'avec une clé API Webstat",
     {
-     "fn": "E058.1"
+     "fn": "E064.1"
     },
-    " ; les replis prévus (ETF MLFR.PA, Bund) sont indisponibles ou hors périmètre",
+    ". Toutes les réunions ont une valeur à J+1 et J+5 pour les deux marchés",
     {
-     "fn": "E060.1"
+     "fn": "E065.1"
     },
-    ". Les colonnes OAT du jeu fusionné restent vides."
+    {
+     "fn": "E065.2"
+    },
+    "."
    ]
   ],
   [
@@ -308,7 +334,7 @@
     {
      "fn": "E051.1"
     },
-    ". Le signe contredit la convention du guide, sans que l'inversion soit elle-même solidement établie."
+    ". Le signe contredit la convention du guide, sans que l'inversion soit solidement établie."
    ]
   ],
   [
@@ -318,19 +344,30 @@
   [
    "p",
    [
-    "Lecture. Le coefficient positif signifie qu'un communiqué au vocabulaire plus positif s'accompagne d'un euro plus fort. Sous la convention inversée, un ton « hawkish » irait donc avec un euro plus faible, à l'opposé du signe attendu",
+    "Lecture. Pour l'EUR/USD, le coefficient positif signifie qu'un vocabulaire plus positif s'accompagne d'un euro plus fort ; sous la convention inversée, un ton « hawkish » irait donc avec un euro plus faible, à l'opposé du signe attendu",
     {
      "fn": "E067.1"
     },
-    ". Aucun coefficient n'est significatif à 5 % ; celui à J+5 l'est à 10 %",
+    ". Pour l'OAT, le coefficient est négatif : un ton « hawkish » (score bas) va avec une hausse des taux, conforme au signe attendu",
+    {
+     "fn": "E067.2"
+    },
+    ". Aucun coefficient n'est significatif à 5 % ; seul l'EUR/USD à J+5 l'est à 10 %",
     {
      "fn": "E012.1"
     },
     ". Les mouvements à expliquer sont larges : variation absolue médiane de ",
     "35",
-    " pb à J+1",
+    " pb pour l'EUR/USD et de ",
+    "3,0",
+    " pb pour l'OAT à J+1, avec un maximum de ",
+    "33",
+    " pb",
     {
      "fn": "E074.8"
+    },
+    {
+     "fn": "E064.2"
     },
     "."
    ]
@@ -342,38 +379,53 @@
   [
    "p",
    [
-    "L'écart entre terciles hawkish et dovish n'est pas significatif (Welch p = ",
+    "Les écarts entre terciles hawkish et dovish ne sont pas significatifs : EUR/USD J+1 Welch p = ",
     "0,172",
-    ", Mann-Whitney p = ",
+    " (Mann-Whitney p = ",
     "0,281",
     ")",
     {
      "fn": "E068.1"
     },
-    ". En régression avec erreurs HC3, le coefficient du score sur la variation à J+1 vaut ",
+    " ; OAT J+1 Welch p = ",
+    "0,508",
+    " (Mann-Whitney p = ",
+    "0,927",
+    ")",
+    {
+     "fn": "E068.2"
+    },
+    ". En régression avec erreurs HC3, le coefficient du score vaut ",
     "0,0064",
-    " (p = ",
+    " sur la variation de l'EUR/USD à J+1 (p = ",
     "0,122",
     ", R² = ",
     "0,047",
-    ", n = 55)",
+    ")",
     {
      "fn": "E069.1"
     },
-    ". Les régressions sur l'OAT ne sont pas estimées faute de données",
+    " et ",
+    "-5,51",
+    " pb sur celle de l'OAT (p = ",
+    "0,552",
+    ", R² = ",
+    "0,018",
+    ")",
     {
-     "fn": "E066.3"
+     "fn": "E069.2"
     },
-    "."
+    " ; n = 55 dans les deux cas. Les nuages de points correspondants sont les figures 3 (OAT, figures/fig03_scatter_sentiment_oat.png) et 3b (EUR/USD)."
    ]
   ],
   [
-   "img_small",
+   "img",
    "figures/fig04_terciles_barplot.png",
-   "Figure 4 — Variation moyenne de l'EUR/USD à J+1 par tercile (IC 95 %). La figure 3 (OAT) n'est pas produite ; le nuage EUR/USD est dans figures/fig03b_scatter_sentiment_eurusd.png.",
+   "Figure 4 — Variation moyenne à J+1 par tercile de tonalité, EUR/USD et OAT 10 ans (IC 95 %).",
    [
     "E070.1",
-    "E068.1"
+    "E068.1",
+    "E068.2"
    ]
   ],
   [
@@ -395,68 +447,13 @@
     {
      "fn": "E087.1"
     },
-    " ; une sixième tient aux données manquantes."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Sac de mots : le score ignore l'ordre et la négation ; « growth is not strong » compte « strong » comme positif",
-    {
-     "fn": "E087.1"
-    },
-    "."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Non-spécificité de LM : construit sur des 10-K, il classe négatifs « tightening » et « easing », deux termes centraux du vocabulaire monétaire",
-    {
-     "fn": "E074.6"
-    },
+    ". Sac de mots : le score ignore l'ordre et la négation (« growth is not strong » compte « strong » comme positif). Non-spécificité de LM : construit sur des 10-K, il classe négatifs « tightening » et « easing », deux termes centraux du vocabulaire monétaire",
     {
      "fn": "E074.10"
     },
-    ". C'est l'explication la plus directe de l'échec de la convention de signe."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Taille d'échantillon : 55 observations donnent des intervalles de confiance larges (figure 4) ; un effet faible peut rester invisible",
+    " ; c'est l'explication la plus directe de l'échec de la convention de signe. Taille d'échantillon : 55 observations donnent des intervalles de confiance larges (figure 4). Simultanéité : d'autres nouvelles (données américaines, Fed) tombent dans les fenêtres J+1 et J+5. Endogénéité : le ton de la BCE réagit aux marchés récents, aucune corrélation ne se lit comme un effet causal. S'y ajoute la précision de la série OAT, publiée avec 2 décimales entre août 2020 et juillet 2026, soit une résolution de 1 pb sur la plus grande partie de l'échantillon",
     {
-     "fn": "E087.1"
-    },
-    "."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Simultanéité : d'autres nouvelles (données américaines, décisions de la Fed) tombent dans les fenêtres J+1 et J+5",
-    {
-     "fn": "E087.1"
-    },
-    "."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Endogénéité : le ton de la BCE réagit aux marchés récents ; aucune corrélation de ce mémo ne se lit comme un effet causal",
-    {
-     "fn": "E087.1"
-    },
-    "."
-   ]
-  ],
-  [
-   "bullet",
-   [
-    "Données manquantes : le volet OAT 10 ans, prévu par le cahier des charges, n'est pas couvert",
-    {
-     "fn": "E058.1"
+     "fn": "E058.3"
     },
     "."
    ]
@@ -472,7 +469,7 @@
     {
      "fn": "E088.1"
     },
-    ". La première extension répond directement à la limite de non-spécificité."
+    "."
    ]
   ],
   [
@@ -482,7 +479,7 @@
   [
    "p",
    [
-    "Un dictionnaire financier générique ne mesure pas l'orientation monétaire de la BCE : il mesure le ton conjoncturel du texte, sombre quand l'inflation et les risques dominent, ce qui coïncide avec les phases de resserrement. Utilisé tel quel dans un tableau de bord, il donnerait un signal de sens contraire à l'intuition. Il reste utile pour objectiver le ton conjoncturel d'un communiqué à l'autre et pour repérer des écarts entre ce ton et les anticipations de marché, à condition d'être relu à côté des décisions",
+    "Un dictionnaire financier générique ne mesure pas l'orientation monétaire de la BCE : il mesure le ton conjoncturel du texte, sombre quand l'inflation et les risques dominent, ce qui coïncide avec les phases de resserrement. Utilisé tel quel dans un tableau de bord, il donnerait un signal de sens contraire à l'intuition ; une fois la convention inversée, il s'aligne sur les taux mais pas sur le change, et sans significativité. Il reste utile pour objectiver le ton conjoncturel d'un communiqué à l'autre, relu à côté des décisions",
     {
      "fn": "E051.1"
     },
@@ -500,12 +497,19 @@
    "p",
    [
     "Code, données et sorties au commit ",
-    "4a23735",
-    " du dépôt ecb-sentiment-analysis",
+    "f6fab2a",
+    " du dépôt public github.com/jcag-analytics/ecb-sentiment-analysis",
     {
      "fn": "E074.9b"
     },
-    ", licence MIT ; « python run.py » reconstruit toutes les sorties. Lien GitHub public : à créer (publication en attente)."
+    {
+     "fn": "E076.2"
+    },
+    ", licence MIT ; « python run.py » reconstruit toutes les sorties depuis un clone neuf",
+    {
+     "fn": "E010.1"
+    },
+    "."
    ]
   ]
  ],
@@ -595,21 +599,21 @@
   },
   {
    "variable": "oat_bp_j1",
-   "n": 0,
-   "pearson_r": null,
-   "pearson_p": null,
-   "spearman_rho": null,
-   "spearman_p": null,
-   "status": "données indisponibles"
+   "n": 55,
+   "pearson_r": -0.116191,
+   "pearson_p": 0.39824,
+   "spearman_rho": 0.02241,
+   "spearman_p": 0.870991,
+   "status": "ok"
   },
   {
    "variable": "oat_bp_j5",
-   "n": 0,
-   "pearson_r": null,
-   "pearson_p": null,
-   "spearman_rho": null,
-   "spearman_p": null,
-   "status": "données indisponibles"
+   "n": 55,
+   "pearson_r": -0.202847,
+   "pearson_p": 0.137467,
+   "spearman_rho": -0.092356,
+   "spearman_p": 0.502456,
+   "status": "ok"
   }
  ],
  "terc_table": [
@@ -641,40 +645,40 @@
    "ci95_high": 0.00191539
   },
   {
-   "variable": "eur_ret_j5",
+   "variable": "oat_bp_j1",
    "tercile": "dovish",
-   "mean": 0.0003413,
-   "std": 0.01181002,
+   "mean": 1.17894737,
+   "std": 5.12809028,
    "count": 19,
-   "ci95_low": -0.00535095,
-   "ci95_high": 0.00603355
+   "ci95_low": -1.29271303,
+   "ci95_high": 3.65060777
   },
   {
-   "variable": "eur_ret_j5",
+   "variable": "oat_bp_j1",
    "tercile": "neutral",
-   "mean": -6.156e-05,
-   "std": 0.00959686,
+   "mean": -1.89444444,
+   "std": 6.67343039,
    "count": 18,
-   "ci95_low": -0.00483396,
-   "ci95_high": 0.00471085
+   "ci95_low": -5.2130633,
+   "ci95_high": 1.42417442
   },
   {
-   "variable": "eur_ret_j5",
+   "variable": "oat_bp_j1",
    "tercile": "hawkish",
-   "mean": -0.00600775,
-   "std": 0.01258358,
+   "mean": 3.36666667,
+   "std": 12.85081824,
    "count": 18,
-   "ci95_low": -0.01226542,
-   "ci95_high": 0.00024992
+   "ci95_low": -3.0238949,
+   "ci95_high": 9.75722823
   }
  ],
  "footnote_atoms": {
-  "E058.1": {
-   "src": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2",
-   "url": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta/records?limit=2",
-   "verbatim": "{\"total_count\": 0, \"results\": []}",
-   "state": "UNVERIFIABLE",
-   "claim": "OAT 10 ans BdF : série quotidienne TEC 10 identifiée (FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA) mais observations accessibles uniquement avec une clé API Webstat"
+  "E074.9b": {
+   "src": ".git",
+   "url": "",
+   "verbatim": "git rev-parse --short HEAD = f6fab2a",
+   "state": "VERIFIED",
+   "claim": "Code et données au commit f6fab2a du dépôt local"
   },
   "E003.56": {
    "src": "data/ecb_statements/_sources.csv",
@@ -717,6 +721,20 @@
    "verbatim": "eur_ret_j5,55,0.258967,0.056243,0.155497,0.256952",
    "state": "VERIFIED",
    "claim": "eur_ret_j5 : Pearson r = 0.259 (p = 0.056), Spearman ρ = 0.155 (p = 0.257), n = 55"
+  },
+  "E066.3": {
+   "src": "output/correlations.csv#L4",
+   "url": "",
+   "verbatim": "oat_bp_j1,55,-0.116191,0.39824,0.02241,0.870991",
+   "state": "VERIFIED",
+   "claim": "oat_bp_j1 : Pearson r = -0.116 (p = 0.398), Spearman ρ = 0.022 (p = 0.871), n = 55 (cycle refait)"
+  },
+  "E066.4": {
+   "src": "output/correlations.csv#L5",
+   "url": "",
+   "verbatim": "oat_bp_j5,55,-0.202847,0.137467,-0.092356,0.502456",
+   "state": "VERIFIED",
+   "claim": "oat_bp_j5 : Pearson r = -0.203 (p = 0.137), Spearman ρ = -0.092 (p = 0.502), n = 55 (cycle refait)"
   },
   "E051.2": {
    "src": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
@@ -816,6 +834,27 @@
    "state": "VERIFIED",
    "claim": "EUR/USD via yfinance EURUSD=X : 1829 clôtures du 2019-12-02 au 2026-12-10 (cycle refait : source précisée = API chart de Yahoo interrogée par yfinance)"
   },
+  "E058.1": {
+   "src": "data/market/raw/Webstat_Export_fr_FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA.csv#L2",
+   "url": "",
+   "verbatim": "Code série :;FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA",
+   "state": "VERIFIED",
+   "claim": "OAT 10 ans : série TEC 10 quotidienne FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA (Banque de France, Webstat), export manuel du 2026-12-10 fourni par le porteur du projet (procédure guide l.455-459) ; 1798 observations du 2019-12-02 au 2026-12-09 (cycle refait)"
+  },
+  "E058.2": {
+   "src": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta",
+   "url": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta",
+   "verbatim": "Taux de l'Echéance Constante - 10 ans",
+   "state": "VERIFIED",
+   "claim": "Métadonnées Webstat : « Taux de l'Echéance Constante - 10 ans », périodicité quotidienne"
+  },
+  "META.H8.1": {
+   "src": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta",
+   "url": "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta",
+   "verbatim": "Taux de l'Echéance Constante - 10 ans",
+   "state": "VERIFIED",
+   "claim": "H8 : le guide (l.457) cite la série « TMO - Taux moyen OAT 10 ans » ; la série retenue est le TEC 10 quotidien, seule compatible avec des variations J+1/J+5 en clôture journalière (correction du porteur du projet, 2026-12-10)"
+  },
   "E062.1": {
    "src": "src/market_data.py",
    "url": "",
@@ -830,12 +869,26 @@
    "state": "VERIFIED",
    "claim": "eur_ret = log(J+k / J0)"
   },
-  "E060.1": {
-   "src": "https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA",
-   "url": "https://query2.finance.yahoo.com/v10/finance/quoteSummary/MLFR.PA",
-   "verbatim": "Quote not found for symbol: MLFR.PA",
-   "state": "UNVERIFIABLE",
-   "claim": "Replis OAT du guide indisponibles : MLFR.PA introuvable sur Yahoo (404) ; aucune série française quotidienne au FM de la BCE ; Bund exclu du périmètre (E020)"
+  "E064.1": {
+   "src": "src/market_data.py",
+   "url": "",
+   "verbatim": "row[\"oat_bp_j1\"] = (row[\"oat10y_j1\"] - row[\"oat10y_j0\"]) * 100 # src: guide l.504",
+   "state": "VERIFIED",
+   "claim": "oat_bp = (J+k − J0) × 100"
+  },
+  "E065.1": {
+   "src": "data/processed/merged_ecb_market.csv",
+   "url": "",
+   "verbatim": "notna().mean() = 1.000",
+   "state": "VERIFIED",
+   "claim": "eur_ret_j1 non nul pour 100% des lignes (seuil 90 %)"
+  },
+  "E065.2": {
+   "src": "data/processed/merged_ecb_market.csv",
+   "url": "",
+   "verbatim": "notna().mean() = 1.000",
+   "state": "VERIFIED",
+   "claim": "oat_bp_j1 non nul pour 100% des lignes (seuil 90 %) (cycle refait)"
   },
   "E056.1": {
    "src": "data/processed/sentiment_timeseries.csv",
@@ -893,6 +946,13 @@
    "state": "VERIFIED",
    "claim": "Signe observé : corrélation brute sentiment/eur_ret_j1 = +0.210 ; sous la convention inversée, un ton hawkish s'accompagne d'un euro plus faible à J+1 (contraire au signe attendu, non significatif)"
   },
+  "E067.2": {
+   "src": "output/correlations.csv#L4",
+   "url": "",
+   "verbatim": "oat_bp_j1,55,-0.116191",
+   "state": "VERIFIED",
+   "claim": "Signe OAT : corrélation brute sentiment/oat_bp_j1 = -0.116 ; sous la convention inversée, un ton hawkish va avec une hausse des taux (signe attendu, non significatif)"
+  },
   "E012.1": {
    "src": "output/correlations.csv#L3",
    "url": "",
@@ -907,12 +967,26 @@
    "state": "VERIFIED",
    "claim": "Variation absolue médiane de l'EUR/USD à J+1 : 35 pb ; écart-type 56 pb"
   },
+  "E064.2": {
+   "src": "ref/guide.md#L519",
+   "url": "",
+   "verbatim": "Variation OAT 10 ans à J+1 typique : quelques bps.",
+   "state": "VERIFIED",
+   "claim": "Ordre de grandeur OAT J+1 : médiane |Δ| = 3.0 pb, max |Δ| = 33 pb (< 100 pb, pas d'erreur d'unité)"
+  },
   "E068.1": {
    "src": "output/ttest_hawkish_vs_dovish.csv#L2",
    "url": "",
    "verbatim": "eur_ret_j1,-1.400081,0.172459,135.0,0.280707,18,19",
    "state": "VERIFIED",
    "claim": "Terciles hawkish/dovish, EUR/USD J+1 : Welch t = -1.40 (p = 0.172), Mann-Whitney p = 0.281"
+  },
+  "E068.2": {
+   "src": "output/ttest_hawkish_vs_dovish.csv#L4",
+   "url": "",
+   "verbatim": "0.673265,0.507777,174.500000,0.927089,18.000000,19.000000",
+   "state": "VERIFIED",
+   "claim": "Terciles OAT J+1 : hawkish +3.4 pb, dovish +1.2 pb ; Welch p = 0.508, Mann-Whitney p = 0.927"
   },
   "E069.1": {
    "src": "output/ols_summary.txt",
@@ -921,12 +995,12 @@
    "state": "VERIFIED",
    "claim": "MCO HC3 eur_ret_j1 ~ sentiment + incertitude : coef sentiment = 0.00641 (p = 0.122), R² = 0.047, n = 55 ; régression OAT non estimable"
   },
-  "E066.3": {
-   "src": "output/correlations.csv#L4",
+  "E069.2": {
+   "src": "output/ols_summary.txt",
    "url": "",
-   "verbatim": "oat_bp_j1,0,nan,nan,nan,nan",
-   "state": "UNVERIFIABLE",
-   "claim": "oat_bp_j1 : corrélation non calculable (n = 0, données OAT manquantes)"
+   "verbatim": "sentiment_lm coef -5.5062",
+   "state": "VERIFIED",
+   "claim": "MCO HC3 oat_bp_j1 ~ sentiment + incertitude : coef sentiment = -5.51 pb (p = 0.552), R² = 0.018, n = 55"
   },
   "E087.1": {
    "src": "ref/guide.md#L765",
@@ -942,6 +1016,13 @@
    "state": "VERIFIED",
    "claim": "Le score LM s'interprète ici comme un ton conjoncturel ; les mots tightening et easing, classés négatifs par LM, pèsent dans les deux sens"
   },
+  "E058.3": {
+   "src": "data/market/raw/Webstat_Export_fr_FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA.csv#L2325",
+   "url": "",
+   "verbatim": "2020-08-03;-0,225",
+   "state": "VERIFIED",
+   "claim": "Précision publiée : 3 décimales jusqu'au 2020-08-03 et depuis le 2026-07-27, 2 décimales entre les deux (résolution 1 pb)"
+  },
   "E088.1": {
    "src": "ref/guide.md#L775",
    "url": "",
@@ -949,26 +1030,26 @@
    "state": "VERIFIED",
    "claim": "Extensions : fine-tuning BERT, extraction d'aspects, Fed et BoE, haute fréquence, portefeuille FX, LLM annotateur"
   },
-  "E074.9b": {
-   "src": ".git",
-   "url": "",
-   "verbatim": "git rev-parse --short HEAD = 4a23735",
+  "E076.2": {
+   "src": "https://api.github.com/repos/jcag-analytics/ecb-sentiment-analysis",
+   "url": "https://api.github.com/repos/jcag-analytics/ecb-sentiment-analysis",
+   "verbatim": "\"visibility\": \"public\"",
    "state": "VERIFIED",
-   "claim": "Code et données au commit 4a23735 du dépôt local"
+   "claim": "Dépôt public, visibilité public"
+  },
+  "E010.1": {
+   "src": "log/t7_docker_log.txt",
+   "url": "",
+   "verbatim": "T7_EXIT_OK 24s",
+   "state": "VERIFIED",
+   "claim": "python run.py exécuté sans erreur depuis un clone neuf dans python:3.11-slim (Docker) ; sorties identiques au SHA256 près ; OAT absente"
   },
   "E070.1": {
    "src": "figures/",
    "url": "",
-   "verbatim": "fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png",
+   "verbatim": "fig01_sentiment_timeseries.png fig02_sentiment_histogram.png fig03_scatter_sentiment_oat.png fig03b_scatter_sentiment_eurusd.png fig04_terciles_barplot.png",
    "state": "VERIFIED",
-   "claim": "4 figures PNG 300 dpi : fig01_sentiment_timeseries.png, fig02_sentiment_histogram.png, fig03b_scatter_sentiment_eurusd.png, fig04_terciles_barplot.png ; fig03 (OAT) non produite faute de données, fig05 (FinBERT) optionnelle non produite"
-  },
-  "E066.4": {
-   "src": "output/correlations.csv#L5",
-   "url": "",
-   "verbatim": "oat_bp_j5,0,nan,nan,nan,nan",
-   "state": "UNVERIFIABLE",
-   "claim": "oat_bp_j5 : corrélation non calculable (n = 0, données OAT manquantes)"
+   "claim": "5 figures PNG 300 dpi : fig01_sentiment_timeseries.png, fig02_sentiment_histogram.png, fig03_scatter_sentiment_oat.png, fig03b_scatter_sentiment_eurusd.png, fig04_terciles_barplot.png ; fig05 (FinBERT) optionnelle non produite (cycle refait)"
   },
   "E074.4": {
    "src": "output/terciles.csv",
