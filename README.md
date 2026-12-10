@@ -67,6 +67,12 @@ MIT, voir [`LICENSE`](LICENSE).
 
 
 
+
+
+
+
+
+
 <!-- controles:debut -->
 ## Contrôles et conformité
 
@@ -95,6 +101,7 @@ Contrôles exécutés le 2026-12-10 ; chemins `ref/…` = guide et prompt du pro
 | Arborescence : data/{ecb_statements,lexicons,market,processed}, src/, notebooks/, figures/, memo/, run.py ; ajouts output/ et scripts/ | [`README.md`](README.md) | E026.1 |
 | requirements.txt reprend la liste du guide, plus lxml, nbformat, nbconvert, ipykernel | [`requirements.txt#L1`](requirements.txt) | E027.1 |
 | .gitignore reprend les 6 lignes du guide et ajoute les fichiers bruts et d'audit | `.gitignore#L1` | E028.1 |
+| Setup (pip install -r requirements.txt + modèle spaCy) en 93 s dans un conteneur python:3.11-slim neuf (< 5 min) (cycle refait) | [`log/t7_docker_log.txt`](log/t7_docker_log.txt) | E029.1 |
 | np.random.seed(42) présent dans les 3 notebooks | [`notebooks/`](notebooks/) | E030.1 |
 | Exécution compressée en une session (2026-12-10) au lieu de 7 semaines | `ref/guide.md#L141` | E031.1 |
 | 55 fichiers ≥ 45 | [`data/ecb_statements/_sources.csv`](data/ecb_statements/_sources.csv) | E032.1 |
@@ -111,7 +118,7 @@ Contrôles exécutés le 2026-12-10 ; chemins `ref/…` = guide et prompt du pro
 | Découpage FinBERT 400 tokens non exécuté (branche optionnelle écartée, H7) | `ref/guide.md#L301` | E048.1 |
 | src/sentiment_lm.py reprend load_lexicons, tokenize, score_document, build_timeseries (écart documenté sur les apostrophes) | [`src/sentiment_lm.py`](src/sentiment_lm.py) | E053.1 |
 | n_pos > 5 et n_neg > 5 pour chaque communiqué (min n_pos 7, min n_neg 15) | [`data/processed/sentiment_timeseries.csv`](data/processed/sentiment_timeseries.csv) | E054.3 |
-| URL de remplacement de la série BdF : catalogue Webstat (HTTP 200) | [webstat.banque-france.fr](https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA) | E059.2 |
+| Source BdF de remplacement : série TEC 10 du catalogue Webstat (https://webstat.banque-france.fr/fr/catalogue/fm/FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA), métadonnées lues par l'API (cycle refait : extrait littéral) | [webstat.banque-france.fr](https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/fm-d-fr-eur-fr2-bb-frmoytec10-hsta) | E059.2 |
 | Repli OAT non utilisé : série BdF obtenue par export manuel (E058.1) | [`data/market/raw/Webstat_Export_fr_FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA.csv#L1`](data/market/raw/Webstat_Export_fr_FM.D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA.csv) | E060.2 |
 | Série EUR/USD démarrée au premier jour coté ≥ 2019-12-01 : 2019-12-02 (le 1er décembre 2019 était un dimanche) | `ref/guide.md#L451` | E061.1 |
 | memo.docx : page 11906×16838 DXA (A4), marges 1134 DXA (2 cm), Times New Roman 11 pt, interligne 276/240 = 1,15 ; rendu : 5 pages de corps + 2 pages de table des sources | [`memo/memo.docx`](memo/memo.docx) | E071.1 |
